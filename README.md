@@ -40,8 +40,7 @@ Overleaf should work as well, but this has not been tested: upload the repositor
 Sens1_Formelsammlung.tex   Main file
 praeambel.tex              Packages, colors, layout, boxes, macros
 schaltzeichen.tex          Circuit symbols, with instructions
-titelbild.tex              Selects the title graphic
-titelbilder/               Six title graphics to choose from
+titelbild.tex              Title graphic
 kapitel/                   One file per chapter
 grafiken/                  One file per figure (TikZ, pgfplots)
 ```
@@ -58,7 +57,7 @@ All figures are drawn in LaTeX, there are no image files.
 
 **Label a plot:** use `\node[wort]` for text inside the axes. Its white background hides the grid. Set the color with `text=`, for example `\node[wort,text=rot]`; a color name on its own would also fill the background.
 
-**Change the title graphic:** enter another file name from `titelbilder/` in `titelbild.tex`. All six graphics are scaled to the same height, so the rest of the page does not move.
+**Change the title graphic:** edit or replace the TikZ picture in `titelbild.tex`. It is always scaled to the same height, so the rest of the page does not move.
 
 **Star a topic:** put `\stern` on the line, or use `\grafik*{name}` for a figure. Do not use it inside `\section` or `\subsection`. To hide all stars, set `\sternfarbe` to `white` in `praeambel.tex`.
 

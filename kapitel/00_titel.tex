@@ -1,4 +1,4 @@
-% Titelbox, Wegweiser, Konventionen (erste Spalte). Das Titelbild wählt titelbild.tex.
+% Titelbox, Wegweiser, Konventionen (erste Spalte). Das Titelbild steht in titelbild.tex.
 \tcbset{titelbox/.style={enhanced,colback=white,colframe=black!55,boxrule=0.6pt,arc=2mm,
    left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,before skip=0pt,after skip=2.5mm}}
 \begin{tcolorbox}[titelbox]
@@ -8,7 +8,7 @@
 Prof.\ Guido Keel\\
 Autor: Simon Widmer\\
 {\small\color{grau}HS\,2026, OST}\\[0.5mm]
-\input{titelbild}
+\resizebox{!}{27.5mm}{\input{titelbild}}
 \end{tcolorbox}
 
 \titelzeile{Wegweiser: Was ist gefragt?}
