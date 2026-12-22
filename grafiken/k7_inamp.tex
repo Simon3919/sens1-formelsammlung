@@ -1,0 +1,11 @@
+% Instrumentenverstaerker mit drei Opamps
+\begin{tikzpicture}[schaltung]
+  \pic at (0,12) {opv+}; \pic at (0,-12) {opv}; \pic at (24,0) {opv};
+  \draw (0,13.8) -- (-3.4,13.8) node[klemme=left:$V_{IN1}$]{} (0,-13.8) -- (-3.4,-13.8) node[klemme=left:$V_{IN2}$]{};
+  \draw (0,10.2) -- (-1.8,10.2) -- (-1.8,4) -- (9,4) (0,-10.2) -- (-1.8,-10.2) -- (-1.8,-4) -- (9,-4);
+  \draw (6.2,12) -- (9,12) to[R=$R_5$] (9,4) to[R=$R_G$] (9,-4) to[R=$R_5$] (9,-12) -- (6.2,-12);
+  \draw (9,12) to[R=$R_1$] (21,12) to[R=$R_2$] (32.6,12) -- (32.6,0) (21,12) -- (21,1.8) -- (24,1.8);
+  \draw (9,-12) to[R'=$R_1$] (21,-12) to[R'=$R_2$] (32.6,-12) node[klemme=right:Ref]{} (21,-12) -- (21,-1.8) -- (24,-1.8);
+  \draw (30.2,0) -- (35.8,0) node[klemme=right:$V_{out}$]{};
+  \knoten{(9,12),(9,4),(9,-4),(9,-12),(21,12),(21,-12),(32.6,0)}
+\end{tikzpicture}

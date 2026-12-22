@@ -1,0 +1,16 @@
+% Piezo-Ersatzschaltung und Impedanzverlauf (Cd=2.43nF, Cs=153pF, Ls=111mH, Rs=620 Ohm)
+\begin{tikzpicture}[schaltung,baseline=(current bounding box.center)]
+  \draw (0,22) node[klemme=left:{}]{} -- (13.4,22) to[L=$L_s$] (13.4,13.8) to[C=$C_s$] (13.4,8.2) to[R=$R_s$] (13.4,0) -- (0,0) node[klemme=left:{}]{};
+  \draw (4,22) to[C=$C_d$] (4,0); \knoten{(4,22),(4,0)}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center),declare function={
+   w(\f)=2*pi*\f; X(\f)=w(\f)*0.1108-1e6/(w(\f)*153.4); G(\f)=0.62/(0.3844+X(\f)^2); B(\f)=w(\f)*2.43e-3-X(\f)/(0.3844+X(\f)^2);}]
+\begin{axis}[fsplot,font=\scriptsize,width=6.5cm,height=3.6cm,ymode=log,xmin=37.3,xmax=41.2,ymin=0.35,ymax=13,xtick={38.6,39.8},xticklabels={$f_s$,$f_p$},ytick={1,10},yticklabels={1k,10k},
+   ylabel={$|Z|$ [$\Omega$]},ylabel style={yshift=-4pt},grid=none,xlabel={$f$},xlabel style={at={(ticklabel* cs:1.0)},anchor=north,inner sep=0pt,yshift=-1.5pt},clip=false]
+  \addplot[blau,domain=37.3:41.1,samples=241] {1/sqrt(G(x)^2+B(x)^2)};
+  \draw[grau,densely dotted] (axis cs:38.6,0.35) -- (axis cs:38.6,0.62) (axis cs:39.8,0.35) -- (axis cs:39.8,4.6);
+  \node[anchor=north east,orange,inner sep=1pt] at (axis cs:38.55,0.53) {Sender: min};
+  \node[anchor=south,orange,inner sep=1pt] at (axis cs:39.95,5.6) {Empfänger: max};
+  \node[grau!80!black] at (axis cs:37.72,2.6) {kap.}; \node[grau!80!black] at (axis cs:38.95,2.4) {ind.}; \node[grau!80!black] at (axis cs:40.85,2.0) {kap.};
+\end{axis}
+\end{tikzpicture}

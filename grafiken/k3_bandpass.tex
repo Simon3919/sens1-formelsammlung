@@ -1,0 +1,24 @@
+% Asymptoten von Hand: Bandpass mit R1+C1 am Eingang und Rf || Cf (R1=1k, Rf=10k, C1=160n, Cf=160p, GBP=10M)
+\begin{tikzpicture}[schaltung]
+  \begin{scope}[shift={(-20.4,8)}]
+    \pic at (0,0) {opv}; \draw (0,-1.8) -- (-2,-1.8); \pic at (-2,-1.8) {masse};
+    \draw (-16.4,1.8) node[klemme=below:$V_{in}$]{} to[C=$C_1$] (-9.8,1.8) to[R=$R_1$] (-1.8,1.8) -- (0,1.8);
+    \draw (-1.8,1.8) -- (-1.8,10) to[R=$R_f$] (7.8,10) -- (7.8,0) (-1.8,5.5) to[Cs=$C_f$] (7.8,5.5);
+    \draw (6.2,0) -- (10,0) node[klemme=below:$V_{out}$]{};
+    \knoten{(-1.8,1.8),(-1.8,5.5),(7.8,5.5),(7.8,0)}
+  \end{scope}
+\begin{axis}[fsplot,font=\scriptsize,at={(0,0)},anchor=south west,width=6.15cm,height=3.45cm,xmode=log,xmin=5,xmax=3e7,ymin=-26,ymax=62,ytick={0,20},yticklabels={0,$\frac{R_f}{R_1}$},grid=none,
+   xtick={1e3,1e5,1e7},xticklabels={$\frac{1}{2\pi R_1C_1}$,$\frac{1}{2\pi R_fC_f}$,$\GBP$},clip=true]
+  \draw[black!25] (axis cs:5,0) -- (axis cs:3e7,0);
+  \draw[grau,densely dotted] (axis cs:1e3,60) -- (axis cs:1e3,-26) (axis cs:1e5,60) -- (axis cs:1e5,-26);
+  \addplot[haupt] coordinates {(1e3,80)(3e7,-9.5)};
+  \addplot[orange,densely dashed] coordinates {(5,1)(91,1)(1e3,21.8)(1e5,21.8)(1.1e6,1)(3e7,1)};
+  \addplot[blau] coordinates {(5,-26)(1e3,20)(1e5,20)(1e7,-20)(3e7,-39)};
+  \node[font=\scriptsize,haupt,right] at (axis cs:1.6e5,41) {$\Aol$};
+  \node[font=\scriptsize,orange,above=-1pt] at (axis cs:6e3,22) {$1/\abs\beta$};
+  \node[font=\scriptsize,blau,above left=-1pt and -1pt] at (axis cs:4.5e2,13) {$sC_1R_f$};
+  \node[font=\scriptsize,blau] at (axis cs:4.9e5,-14) {$\frac{1}{sC_fR_1}$};
+  \node[font=\scriptsize,blau,below] at (axis cs:1e4,20) {$\abs{G}$};
+  \node[font=\scriptsize,grau] at (axis cs:70,50) {$\varphi=-90\grad$}; \node[font=\scriptsize,grau] at (axis cs:4.6e3,50) {$-180\grad$}; \node[font=\scriptsize,grau] at (axis cs:3.6e6,50) {$-270\grad$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% Zwei- und Dreileiterschaltung, rechts Vierleiter ratiometrisch mit Referenzwiderstand
+\begin{tikzpicture}[schaltung]
+  % Zweileiter
+  \draw (0,6) to[Rt'=$R_\vartheta$] (0,-4) (0,6) to[R=$R_L$] (10,6) -- (15.6,6) (0,-4) to[R'=$R_L$] (10,-4) -- (15.6,-4) to[I'=$I$] (15.6,6);
+  \draw[orange,->] (11.4,5.2) -- node[left,inner sep=0.8mm] {$U$} (11.4,-3.2);
+  % Dreileiter
+  \begin{scope}[shift={(25.6,0)}]
+    \draw (0,5) to[Rt'] (0,-4) (0,5) -- (0,10.6) to[R=$R_L$] (10,10.6) -- (19.4,10.6) (0,5) to[R=$R_L$] (10,5) node[klemme=right:{}]{} (0,-4) to[R'=$R_L$] (10,-4) -- (19.4,-4) to[I'=$I$] (19.4,10.6);
+    \draw[orange,->] (10,4) -- node[left,inner sep=0.8mm] {$U_1$} (10,-3.2); \draw[orange,->] (14.4,9.8) -- node[left,inner sep=0.8mm,pos=0.62] {$U_2$} (14.4,-3.2); \knoten{(0,5)}
+  \end{scope}
+  % Vierleiter ratiometrisch
+  \begin{scope}[shift={(65,0)}]
+    \draw (-11.4,-6) to[I'=$I$] (-11.4,14) -- (0,14) to[R'=$R_{REF}$] (0,5) to[Rt'=$R_\vartheta$] (0,-4) -- (0,-6) (-11.4,-6) -- (0,-6); \pic at (0,-6) {masse};
+    \draw[fill=white] (14.4,-6) rectangle (19.4,14.8); \node[rotate=90,inner sep=0pt] at (16.9,4.4) {ADC}; 
+    \draw (0,13) -- (14.4,13) (0,6) -- (14.4,6) (0,4) -- (14.4,4) (0,-3) -- (14.4,-3);
+    \draw[orange,->] (3.4,12.2) -- node[right,inner sep=0.8mm] {$I\,R_{REF}$} (3.4,6.8); \draw[orange,->] (3.4,3.2) -- node[right,inner sep=0.8mm] {$I\,R_\vartheta$} (3.4,-2.2);
+    \knoten{(0,13),(0,6),(0,4),(0,-3),(0,-6)}
+  \end{scope}
+\end{tikzpicture}

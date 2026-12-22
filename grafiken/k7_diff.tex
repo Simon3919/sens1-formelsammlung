@@ -1,0 +1,15 @@
+% Differenzverstaerker (links) und voll differentieller Verstaerker (rechts)
+\begin{tikzpicture}[schaltung,baseline=(current bounding box.center)]
+  \pic at (0,0) {opv};
+  \draw (-11.4,1.8) node[klemme=left:$V_1$]{} to[R=$R_1$] (-1.8,1.8) -- (0,1.8) (-11.4,-1.8) node[klemme=left:$V_2$]{} to[R'=$R_1$] (-1.8,-1.8) -- (0,-1.8);
+  \draw (-1.8,1.8) -- (-1.8,6.4) to[R=$R_2$] (7.8,6.4) -- (7.8,0) (-1.8,-1.8) -- (-1.8,-6.4) to[R'=$R_2$] (7.8,-6.4) node[klemme=right:Ref]{};
+  \draw (6.2,0) -- (10.4,0) node[klemme=right:$V_{out}$]{}; \knoten{(-1.8,1.8),(-1.8,-1.8),(7.8,0)}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[schaltung,baseline=(current bounding box.center)]
+  \draw[zeichen,fill=white] (0,-5) -- (0,5) -- (9,0) -- cycle; \draw (0.7,2.8) -- (1.7,2.8) (1.2,2.3) -- (1.2,3.3) (0.7,-2.8) -- (1.7,-2.8);
+  \draw[blau,->] (13.4,0) node[klemme=right:{\tiny$V_{OCM}$}]{} -- (9,0);
+  \draw (-11.4,2.8) node[klemme=left:$V_{i+}$]{} to[R=$R_G$] (-1.8,2.8) -- (0,2.8) (-11.4,-2.8) node[klemme=left:$V_{i-}$]{} to[R'=$R_G$] (-1.8,-2.8) -- (0,-2.8);
+  \draw (-1.8,2.8) -- (-1.8,7.4) to[R=$R_F$] (10.8,7.4) -- (10.8,2.8) (-1.8,-2.8) -- (-1.8,-7.4) to[R'=$R_F$] (10.8,-7.4) -- (10.8,-2.8);
+  \draw (3.96,2.8) -- (13.4,2.8) node[klemme=right:$V_{o-}$]{} (3.96,-2.8) -- (13.4,-2.8) node[klemme=right:$V_{o+}$]{};
+  \knoten{(-1.8,2.8),(-1.8,-2.8),(10.8,2.8),(10.8,-2.8)}
+\end{tikzpicture}

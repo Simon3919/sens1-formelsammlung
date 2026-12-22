@@ -1,0 +1,139 @@
+% Kapitel 3: Reale Opamps
+\section{Reale Opamps}\label{kap:opamp}
+\subsection{Regelkreis mit \texorpdfstring{$\Tfb$ und $\Tin$}{beta und Tin}}\label{sec:regelkreis}
+\grafik*{k3_regelkreis}
+\begin{formel}
+\stern$\displaystyle V_{out}=\frac{\Aol}{1+\Tfb\Aol}\,\big[(V_{in0}{+}\Vos)-\Tin V_{in1}\big]$\hfill $LG=\Tfb\Aol$\\[2pt]
+\stern$\displaystyle G=G_{ideal}\cdot\frac{1}{1+\frac{1}{\Tfb\Aol}}$\hfill $G_{ideal}=\frac1\Tfb$ nichtinv.,\enspace $-\frac{\Tin}{\Tfb}$ inv.
+\end{formel}
+$LG$ ist der Loop Gain. $\frac1\Tfb$ heisst Noise Gain: So stark wird alles verstärkt, was am opp-Eingang liegt (auch $\Vos$ und Rauschen).
+\begin{rezept}{\stern$\Tfb$ und $\Tin$ jeder Schaltung bestimmen}
+\begin{enumerate}
+\item Alle Elemente am Knoten opn als Leitwert $Y=1/Z$ notieren: $Y_f$ vom Ausgang, $Y_1$ vom Eingang, der Rest gegen Masse. Geschlossene Schalter zählen mit $R_{on}$, z.B.\ $Y_1=\frac{sC}{1+sR_{on}C}$.
+\item $\displaystyle \Tfb=\frac{Y_f}{\sum Y},\quad \Tin=\frac{Y_1}{\sum Y},\quad G_{ideal}=-\frac{Z_f}{Z_1}$
+\item Gleichwertig: Spannungsteiler mit $V_{in}=0$ (gibt $\Tfb$) und mit $V_{out}=0$ (gibt $\Tin$).
+\item Mehrere Eingänge: je ein eigenes $\Tin$, $\Tfb$ ist gemeinsam.
+\end{enumerate}
+\end{rezept}
+Elemente von opn gegen Masse ändern $-Z_f/Z_1$ nicht, aber $\Tfb$: Fehler, Bandbreite, Stabilität und Verstärkung ab opp.
+
+{\small\renewcommand{\arraystretch}{1.75}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Schaltung & $G_{ideal}$ & $\Tin$ & $\Tfb$\\ \midrule
+\stern nichtinvertierend & $1+\frac{R_f}{R_1}$ & $1$ & $\frac{R_1}{R_1+R_f}$\\
+\stern invertierend & $-\frac{R_f}{R_1}$ & $\frac{R_f}{R_1+R_f}$ & $\frac{R_1}{R_1+R_f}$\\
+\stern Tiefpass $R_f\pa C_f$ & $-\frac{R_f}{R_1}\frac{1}{1+sC_fR_f}$ & $\frac{R_f}{R_1+R_f}\frac{1}{N}$ & $\frac{R_1}{R_1+R_f}\frac{1+sC_fR_f}{N}$\\
+Integrator $R_1$, $C_f$ & $-\frac{1}{sC_fR_1}$ & $\frac{1}{1+sC_fR_1}$ & $\frac{sC_fR_1}{1+sC_fR_1}$\\
+\stern Differenz.\ $C_1$, $R_f$ & $-sC_1R_f$ & $\frac{sC_1R_f}{1+sC_1R_f}$ & $\frac{1}{1+sC_1R_f}$\\
+\stern TIA $C_{in}$, $R_f$ & $-R_f$ & $\frac{R_f}{1+sC_{in}R_f}$ & $\frac{1}{1+sC_{in}R_f}$\\
+\stern kapazitiv $C_1$, $C_f$ & $-\frac{C_1}{C_f}$ & $\frac{C_1}{C_1+C_f}$ & $\frac{C_f}{C_1+C_f}$\\
+\bottomrule
+\end{tabularx}}
+{\small $N=1+sC_f(R_1\pa R_f)$. TIA: Eingang ist $I$. Ein $C_{par}$ an opn kommt in die Nenner von $\Tfb$ und $\Tin$.\par}
+\thema{\stern Mehrere Eingänge} $V_{out}=\frac{V_{opp}}{\Tfb}-\sum\frac{Z_f}{Z_i}V_i$. In $\Tfb$ zählen alle Zweige an opn, auch gegen Masse ($V_i=0$). Gleichwertig, falls $V_{opp}=V_A$: $V_{out}-V_A=-\sum\frac{Z_f}{Z_i}(V_i-V_A)$. Ein Teiler vor opp ($R_2$ in Serie zu $V_2$, $R_4$ nach Masse) ist ein eigener Block $T_{in2}=\frac{R_4}{R_2+R_4}$ auf den Pluseingang: $V_{out}=\frac{\Aol}{1+\Tfb\Aol}(T_{in2}V_2-\Tin V_1)$ \siehe{sec:inamp}.
+
+\begin{rezept}{\stern Bodeplot einer Opamp-Schaltung zeichnen}
+\begin{enumerate}
+\item $\abs{G_{ideal}}$: tief ist $C$ offen, hoch ein Kurzschluss. Dazwischen zählt in Serie das grössere, parallel das kleinere $\abs Z$. Eckfrequenzen bei $\frac{1}{2\pi RC}$.
+\item $\frac{1}{\abs\Tfb}$ gleich bestimmen, $\abs\Aol$ dazu zeichnen.
+\item Wo $\abs\Aol$ unter $\frac{1}{\abs\Tfb}$ liegt, gilt nur noch $\abs G\approx\abs\Tin\abs\Aol$.
+\item Phase: Inverter startet bei $180\grad$, dann pro Pol $-90\grad$, pro Nullstelle $+90\grad$.
+\end{enumerate}
+\end{rezept}
+\grafik*{k3_bandpass}
+
+\subsection{DC-Fehler}\label{sec:dcfehler}
+\begin{formel}
+\stern Verstärkungsfehler\enspace $\displaystyle \varepsilon\approx-\frac{1}{\Tfb A_0}$\hfill Offset am Ausgang\enspace $\displaystyle \frac{\Vos}{\Tfb}$\\[2pt]
+\stern$\displaystyle V_d=V_{opp}-V_{opn}=\frac{V_{out}}{\Aol(f)}$\hfill Biasstrom\enspace $\Delta V_{out}=I_{B-}R_f$\\[2pt]
+$R_{in,eff}=R_{in}(1+\Tfb\Aol)$\hfill $\displaystyle R_{out,eff}=\frac{R_{out}}{1+\Tfb\Aol}$
+\end{formel}
+Alles verbessert sich mit demselben Faktor $1+\Tfb\Aol$: Fehler, $R_{out}$ und Einfluss der Streuung von $A_0$ werden kleiner, $R_{in}$ (differentiell) und Bandbreite grösser. $A_0$ typisch 80 bis 140\,dB.
+\begin{achtung}
+\stern Auch beim Inverter gilt $\frac1\Tfb=1+\frac{R_f}{R_1}$, nicht $\frac{R_f}{R_1}$: für Fehler, Offset \emph{und} Bandbreite. Für $V_d$ den Wert von $\Aol$ bei der Signalfrequenz nehmen (nicht $A_0$) und $V_{out}$ ab Masse.
+\end{achtung}
+
+\subsection{Bandbreite und Slew Rate}\label{sec:bandbreite}
+\begin{formel}
+\stern$\displaystyle \Aol(s)=\frac{A_0}{1+s/\omega_{p1}}$\hfill $\GBP=A_0f_{p1}$\hfill $\displaystyle\abs{\Aol}\approx\frac{\GBP}{f}$\\[2pt]
+\stern$\displaystyle f_{3dB}=\Tfb\cdot\GBP$\hfill $\displaystyle\tau=\frac{1}{2\pi\Tfb\GBP}$\hfill $\displaystyle f_{max}=\frac{SR}{2\pi\hat V}$
+\end{formel}
+$f_{3dB}=\Tfb\,\GBP$ gilt, solange $\Aol$ mit $-20$\,dB/Dek fällt, sonst ist $f_{3dB}=f_x$ (Schnittpunkt \siehe{sec:stabil}). $f_{max}$ gilt für grosse Signale, darüber wird der Sinus zum Dreieck. Slew Rate $SR=\abs{dV_{out}/dt}_{max}$: Ein begrenzter Strom lädt die interne Kapazität.
+\begin{beispiel}{Inverter mit $G=-49$}
+$A_0=80$\,dB, $\GBP=1$\,MHz, $\Vos=1$\,mV, $SR=0.5$\,V/$\mu$s\\
+$\frac1\Tfb=50$:\enspace Fehler $-\frac{50}{10^4}=-0.5\,\%$, Offset am Ausgang 50\,mV\\
+$f_{3dB}=20$\,kHz, bei $\hat V=5$\,V bremst die Slew Rate ab 16\,kHz.
+\end{beispiel}
+
+\subsection{Stabilität und Phasenreserve}\label{sec:stabil}
+\begin{formel}
+Kritisch: $LG=-1$, also $\abs{LG}=1$ \emph{und} $\varphi=-180\grad$\\[1pt]
+\stern$PM=180\grad-\abs{\varphi(LG)}$ bei $f_x$, wo $\abs{\Aol}=\frac{1}{\abs{\Tfb}}$\hfill Ziel: $>45\grad$\\[2pt]
+\stern$\displaystyle PM=180\grad-\sum\arctan\frac{f_x}{f_{Pol}}+\sum\arctan\frac{f_x}{f_{Nst}}$\hfill aus $LG(s)$
+\end{formel}
+\grafik*{k3_bode}
+{\small
+\begin{tabularx}{\linewidth}{@{}l*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$PM$ & 30$^\circ$ & 45$^\circ$ & 52$^\circ$ & 60$^\circ$ & 65$^\circ$ & 90$^\circ$\\
+Überschwingen & 42\,\% & 23\,\% & 16\,\% & 9\,\% & 5\,\% & 0\\
+$f_{p2}/(\Tfb\GBP)$ & 0.3 & 0.7 & 1 & 1.5 & 1.9 & $\infty$\\
+\bottomrule
+\end{tabularx}}
+Tabelle für zwei Pole: $\omega_0=\sqrt{\omega_{p1}\omega_{p2}(1+\Tfb A_0)}$, $Q=\frac{\omega_0}{\omega_{p1}+\omega_{p2}}$. Unkompensierte Opamps sind schneller, aber erst ab einer Mindestverstärkung stabil. Bei reellem $\Tfb$ ist der Buffer ($\Tfb=1$) der schlechteste Fall.
+\grafik{k3_last}
+\textbf{Kapazitive Last:} $R_{out}$ und $C_L$ geben einen weiteren Pol in $\Aol$ bei $1/(2\pi R_{out}C_L)$. $R_c$ (30--100\,$\Omega$) trennt die Last ab, bei hohen Frequenzen koppelt $C_c$ direkt vom Opamp-Ausgang zurück. \textbf{Allgemein stabiler:} kleinere $R_1$, $R_f$, grösseres $G$, $R$--$C$ von opn nach Masse.
+\begin{beispiel}{$\GBP=10$\,MHz, 2.\ Pol bei 5\,MHz, $G=+4$}
+$f_x\approx\frac{\GBP}{4}=2.5$\,MHz,\enspace $PM\approx90\grad-\arctan\frac{2.5}{5}=63\grad$: stabil
+\end{beispiel}
+\begin{rezept}{\stern Phasenreserve aus dem Bodeplot}
+\begin{enumerate}
+\item $\frac1\Tfb$ in dB einzeichnen, Schnittpunkt mit $\abs{\Aol}$ ist $f_x$. Der Abstand ist $\abs{LG}$: $\abs{\Aol}$ um $\frac1\Tfb$ nach unten schieben, ab einem Pol in $\Tfb$ 20\,dB/Dek steiler (am Knick $-3$\,dB).
+\item Phase von $\Aol$ bei $f_x$ ablesen, die von $\Tfb$ addieren.
+\item $PM=180\grad-\abs\varphi$. Startet die Phasenachse bei $+180\grad$ (gezeichnet ist $-\Aol$): $PM$ direkt ablesen.
+\item Anzahl Pole = Phasendrehung$/90\grad$. Pol 1 liegt bei $-45\grad$, Pol 2 bei $-135\grad$, ein Doppelpol nach Pol 1 bei $-180\grad$.
+\item Verlangte $PM$: $f$ mit $\varphi=-(180\grad-PM)$ suchen. Dort ist $\abs{\Aol}$ die \emph{kleinste} erlaubte Verstärkung $\frac1\Tfb$ (nichtinvertierend $G$, invertierend $\abs G+1$).
+\end{enumerate}
+\end{rezept}
+
+\subsection{Kompensation}\label{sec:komp}
+\stern$C_1$ an opn (Eingang, Leiterbahn, Sensor) gibt einen Pol in $\Tfb$ bei $f_\Tfb=\frac{1}{2\pi C_1(R_1\pa R_f)}$, die Phasenreserve sinkt. $C_f\pa R_f$ setzt eine Nullstelle dagegen:
+\[\stern\Tfb=\frac{R_1}{R_1+R_f}\cdot\frac{1+sC_fR_f}{1+s(C_1+C_f)(R_1\pa R_f)}\]
+\grafik*{k3_cf}
+\begin{rezept}{\stern$C_f$ dimensionieren}
+\begin{enumerate}
+\item Schnittpunkt ohne $C_f$ aus dem Bodeplot oder, falls $f_\Tfb\ll f_x$, mit\enspace $\displaystyle f_x=\sqrt{\frac{\GBP}{2\pi R_fC_1}}$
+\item Nullstelle dorthin legen:\enspace $\displaystyle C_f=\frac{1}{2\pi R_ff_x}$\enspace gibt $+45\grad$.
+\item Grösseres $C_f$: mehr Phasenreserve, weniger Bandbreite. $R_fC_f=R_1C_1$ macht $\Tfb$ frequenzunabhängig.
+\end{enumerate}
+\end{rezept}
+\begin{rezept}{\stern Phase gezielt anheben (2.\ Pol stört, $C_1$ klein)}
+\begin{enumerate}
+\item Bei $f_x$ die vorhandene Phasenreserve bestimmen.
+\item $\Delta\varphi=PM_{soll}-PM_{ist}$, für $C_f$ noch $10\grad$ Zugabe
+\item $\displaystyle C_f=\frac{\tan\Delta\varphi}{2\pi R_ff_x}$\enspace parallel zu $R_f$
+\item Kontrolle: Der Pol bei $\frac1\Tfb\cdot\frac{1}{2\pi R_fC_f}$ nimmt wieder Phase weg. Möglich sind höchstens $19\grad$ bei $\frac1\Tfb=2$, $30\grad$ bei 3, $42\grad$ bei 5, $55\grad$ bei 10.
+\end{enumerate}
+\end{rezept}
+\begin{beispiel}{$PM=60\grad$ verlangt}
+$\GBP=10$\,MHz, 2.\ Pol bei 1.5\,MHz, $\frac1\Tfb=4$, $R_f=47$\,k$\Omega$:\\
+$f_x=1.67$\,MHz mit $PM=42\grad$, also $\Delta\varphi=28\grad$ und\\
+$C_f=\frac{0.53}{2\pi\cdot47\,\mathrm{k\Omega}\cdot1.67\,\mathrm{MHz}}=1.1$\,pF. Nachgerechnet: $PM=61\grad$.
+\end{beispiel}
+\subsection{Integrator und Differenzierer}\label{sec:intdiff}
+\grafik*{k3_intdiff}
+\textbf{Integrator:} integriert erst ab $f_i/A_0$, darunter Verstärkung $A_0$. Ohne DC-Rückführung oder Reset läuft er mit $\Vos$ an den Anschlag. \stern\textbf{Differenzierer:} nur bis $f_x=\sqrt{\GBP\cdot f_{RC}}$. Ohne $C_f$ bleiben nur wenige Grad Phasenreserve (Überhöhung), mit $C_f=\frac{1}{2\pi R_ff_x}$ mindestens $45\grad$. $R_1$ vor $C_1$ hilft auch, mit beiden:
+\[\stern G=-\frac{sR_fC_1}{(1+sR_1C_1)(1+sR_fC_f)}\]
+und differenziert wird nur bis zur tieferen Eckfrequenz. \stern Nur mit $C_1$ am Eingang ist $\Tfb=1$ bei DC: Am Ausgang liegt $V_A+\Vos$.
+
+\subsection{Transimpedanzverstärker (TIA)}\label{sec:tia}
+\grafik*{k3_tia}
+\begin{formel}
+\stern$\displaystyle\frac{V_{out}}{I_{in}}=-\frac{R_f}{1+sC_fR_f}$\hfill $C_{in}=C_{Diode}+C_{Opamp}$\\[2pt]
+\stern$\displaystyle C_f\approx\sqrt{\frac{C_{in}}{2\pi R_f\,\GBP}}$\hfill $\displaystyle BW\approx f_x=\sqrt{\frac{\GBP}{2\pi R_fC_{in}}}$
+\end{formel}
+\stern\textbf{Kleinsignal-Ersatzschaltung:} Gleichspannung auf Masse, Gleichstrom offen, Photodiode als $I_{in}\pa C_{Diode}$. In Sperrrichtung: kleineres $C$, aber Dunkelstrom. $V_{COM}$ an opp: \mbox{$V_{out}=V_{COM}-R_fI_{in}$}. Kathode an opn: \mbox{$I_{in}=-I_{Photo}$}.
+\begin{beispiel}{470\,k$\Omega$, $C_{in}=25$\,pF, $\GBP=20$\,MHz}
+$f_x=\sqrt{\frac{20\,\mathrm{MHz}}{2\pi\cdot470\,\mathrm{k\Omega}\cdot25\,\mathrm{pF}}}=520\ein{kHz}$\hfill $C_f=\frac{1}{2\pi R_ff_x}=0.65\ein{pF}$
+\end{beispiel}

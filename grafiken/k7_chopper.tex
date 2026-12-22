@@ -1,0 +1,16 @@
+% Chopper: Blockschema und Spektren
+\begin{tikzpicture}[schaltung]
+  \pic at (0,0) {mischer}; \pic at (14,0) {summe}; \draw[zeichen] (13.2,0) -- (14.8,0) (14,-0.8) -- (14,0.8);
+  \pic at (22,0) {dreieck}; \node[right,inner sep=0pt] at (23,0) {$A$}; \pic at (41,0) {mischer}; \node[block] (t) at (55,0) {TP};
+  \draw[->] (-9,0) node[klemme=left:$V_{in}$]{} -- (-1.9,0); \draw[->] (1.9,0) -- node[above,inner sep=0.8mm] {$V_{M1}$} (12.5,0); \draw[->] (15.5,0) -- (22,0); \draw[->] (28.2,0) -- (39.1,0); \draw[->] (42.9,0) -- node[above,inner sep=0.8mm] {$V_{M2}$} (t); \draw (t) -- (65,0) node[klemme=right:$V_{out}$]{};
+  \draw[->] (0,5.6) node[above,inner sep=0.6mm] {$f_{CH}$} -- (0,1.9); \draw[->] (41,5.6) node[above,inner sep=0.6mm] {$f_{CH}$} -- (41,1.9); \draw[->,rot] (14,-5) node[below,inner sep=0.6mm] {$V_{os}$, $1/f$} -- (14,-1.5);
+  \begin{scope}[shift={(-9,-19.5)},x=3.2mm,y=7.5mm]
+    \draw[achse] (0,0) -- (1.9,0); \draw[achse] (0,0) -- (0,1.15) node[right=0pt] {$V_{in}$}; \fill[blau!65] (0,0) rectangle (0.4,0.84);
+    \begin{scope}[shift={(3.1,0)}] \draw[achse] (0,0) -- (6.2,0); \draw[achse] (0,0) -- (0,1.15) node[right=-1pt] {$V_{M1}$ + Fehler}; \fill[rot!60] (0,0) -- (0,0.84) .. controls (0.15,0.2) .. (0.9,0) -- cycle;
+      \foreach \x/\h in {1/0.54,3/0.18,5/0.11} {\fill[blau!65] (\x-0.4,0) rectangle (\x+0.4,\h); \node[below=-1pt,font=\tiny] at (\x,0) {\x};} \node[below=-1pt,font=\tiny] at (0,0) {0}; \end{scope}
+    \begin{scope}[shift={(10.6,0)}] \draw[achse] (0,0) -- (5.6,0); \draw[achse] (0,0) -- (0,1.15) node[right=0pt] {$V_{M2}$}; \fill[blau!65] (0,0) rectangle (0.4,0.84); \fill[blau!25] (1.6,0) rectangle (2.4,0.36) (3.6,0) rectangle (4.4,0.18);
+      \foreach \x/\h in {1/0.5,3/0.18} \fill[rot!60] (\x-0.55,0) .. controls (\x-0.08,0.05) .. (\x,\h) .. controls (\x+0.08,0.05) .. (\x+0.55,0) -- cycle; \draw[orange,densely dashed] (0,0.92) -- (0.48,0.92) -- (0.88,0); \node[orange] at (1.4,0.72) {TP}; \node[blau!60,right,font=\tiny,inner sep=0pt] at (2.55,0.4) {Reste};
+      \foreach \x in {0,1,2,3,4} \node[below=-1pt,font=\tiny] at (\x,0) {\x}; \end{scope}
+    \begin{scope}[shift={(17.6,0)}] \draw[achse] (0,0) -- (3.2,0) node[right=-1pt] {$\frac{f}{f_{CH}}$}; \draw[achse] (0,0) -- (0,1.15) node[right=-1pt] {$V_{out}$}; \fill[blau!65] (0,0) rectangle (0.4,0.84); \end{scope}
+  \end{scope}
+\end{tikzpicture}

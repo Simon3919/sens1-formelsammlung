@@ -1,0 +1,109 @@
+% Kapitel 9: Rechenhilfen
+\section{Rechnen}\label{kap:rechnen}
+\subsection{dB und Bodeplot}\label{sec:db}
+{\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}l*{9}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\stern $V_2/V_1$ & 0.71 & 1.41 & 2 & 3 & 4 & 5 & 10 & 50 & 1000\\
+$20\log$ [dB] & $-3$ & 3 & 6 & 9.5 & 12 & 14 & 20 & 34 & 60\\ \midrule
+$f/f_p$ & 0.1 & 0.2 & 0.5 & 1 & 1.5 & 2 & 3 & 5 & 10\\
+$\arctan$ [$\grad$] & 5.7 & 11 & 27 & 45 & 56 & 63 & 72 & 79 & 84\\
+\bottomrule
+\end{tabularx}}
+Faktoren multiplizieren heisst dB addieren, $10^n$ sind $20n$\,dB. Leistung: $10\log$. 6\,dB pro Oktave sind 20\,dB pro Dekade.
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+ & Steigung & Betrag bei $f_0$ & Phase: tief, $f_0$, hoch\\ \midrule
+\stern Pol $\frac{1}{1+s/\omega_0}$ & danach $-20$ & $-3$\,dB & $0$, $-45\grad$, $-90\grad$\\[1pt]
+\stern Nullst.\ $1+\frac{s}{\omega_0}$ & danach $+20$ & $+3$\,dB & $0$, $+45\grad$, $+90\grad$\\[2.5pt]
+\stern Integrator $\frac{\omega_0}{s}$ & immer $-20$ & 0\,dB & $-90\grad$\\
+\stern Vorzeichen $-1$ & 0 & & $\pm180\grad$\\
+\bottomrule
+\end{tabularx}}
+Steigung in dB/Dek. Die Phase ändert sich zwischen $0.1f_0$ und $10f_0$. Auf einer Flanke mit $-20$\,dB/Dek ist $\abs G\cdot f$ konstant.
+
+\subsection{Netzwerke und Zeitverhalten}\label{sec:netz}
+\begin{formel}
+\stern$Z_C=\frac{1}{sC}$\hfill $Z_L=sL$\hfill $R\pa C$:\enspace $\frac{R}{1+sRC}$\hfill $R+C$:\enspace $\frac{1+sRC}{sC}$\\[2pt]
+\stern$i=C\frac{du}{dt}$\hfill $Q=CU$\hfill $u(t)=U_\infty+(U_0-U_\infty)\,e^{-t/\tau}$\\[2pt]
+\stern 2.\ Ordnung\enspace $\displaystyle H=\frac{A}{\frac{s^2}{\omega_0^2}+\frac{s}{Q\omega_0}+1}$\hfill Schwingkreis\enspace $\displaystyle\omega_0=\frac{1}{\sqrt{LC}}$
+\end{formel}
+\stern$\omega_0$ und $Q$ immer durch Koeffizientenvergleich bestimmen. Der Zähler gibt bei gleichem Nenner den Typ: $A$ Tiefpass, $A\frac{s}{Q\omega_0}$ Bandpass (Breite $\frac{f_0}{Q}$), $A\frac{s^2}{\omega_0^2}$ Hochpass. $Q\le0.5$: kein Überschwingen, $Q=0.707$: maximal flach. Rest nach $t$: $2.3\,\tau$ 10\,\%, $4.6\,\tau$ 1\,\%, $6.9\,\tau$ 0.1\,\%, auf $n$ Bit $0.69\,n\,\tau$.
+
+\stern Mehrere Quellen: Superposition. Knoten: \mbox{$\sum I=0$}. Teiler mit Last: zuerst Ersatzquelle $V_0\frac{R_2}{R_1+R_2}$ mit $R_1\pa R_2$. $1\ein{k\Omega}\cdot1\ein{nF}=1\ein{\mu s}$ heisst Eckfrequenz 159\,kHz.
+
+\subsection{Signale und ADC}\label{sec:signale}
+{\small
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Amplitude $\hat V$ & Sinus & Rechteck & Dreieck\\ \midrule
+\stern Effektivwert & $\hat V/\sqrt2$ & $\hat V$ & $\hat V/\sqrt3$\\
+Mittelwert von $\abs V$ & $2\hat V/\pi$ & $\hat V$ & $\hat V/2$\\
+\stern Grundwelle (Amplitude) & $\hat V$ & $4\hat V/\pi$ & $8\hat V/\pi^2$\\
+\bottomrule
+\end{tabularx}}
+\begin{formel}
+Rechteck $\pm1$:\enspace $\frac4\pi\big(\sin\omega t+\frac13\sin3\omega t+\frac15\sin5\omega t+\dots\big)$\\[2pt]
+$\sin a\sin b=\frac12[\cos(a{-}b)-\cos(a{+}b)]$\\
+$\cos a\cos b=\frac12[\cos(a{-}b)+\cos(a{+}b)]$\\
+$\sin a\cos b=\frac12[\sin(a{-}b)+\sin(a{+}b)]$\\[2pt]
+\stern ADC\enspace $LSB=\frac{V_{FS}}{2^n}$\hfill $n\ge\log_2\frac{\text{Bereich}}{\text{Auflösung}}$\hfill $\log_2x=\frac{\ln x}{\ln2}$
+\end{formel}
+$2^8=256$, $2^{10}=1024$, $2^{12}=4096$, $2^{14}=16384$, $2^{16}=65536$. Rauschen: $V_{eff}=e_n\sqrt{1.57\,f_{3dB}}$ mit $e_n$ in nV/$\sqrt{\mathrm{Hz}}$, unabhängige Quellen quadratisch addieren. Mitteln über $N$ Werte: Rauschen durch $\sqrt N$. \stern Idealer ADC: $SNR=6.02\,n+1.76$\,dB, also 6\,dB pro Bit. Doppelte Abtastrate und Digitalfilter: $+3$\,dB. \stern$RC$ vor dem ADC: Anti-Aliasing mit $f_g=\frac{1}{2\pi RC}<\frac{f_s}{2}$, und $C$ liefert die Ladung beim Abtasten.
+
+\subsection{Sigma-Delta-Wandler}\label{sec:sigma}
+\grafik*{k9_sigma}
+\stern\textbf{Modulator:} tastet stark über, quantisiert grob (meist 1 Bit) und schiebt das Quantisierungsrauschen zu hohen Frequenzen (Noise Shaping). Die Schleife regelt den Mittelwert des Bitstroms auf $V_{in}$ \siehe{sec:mitteln}. \textbf{Digitalfilter:} entfernt das Rauschen ausserhalb des Signalbands und senkt die Datenrate (Dezimation).
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\toprule
+\stern Anzahl Integratoren (Ordnung $L$) & 0 & 1 & 2 & 3\\ \midrule
+$SNR$ pro Verdopplung von $f_s$: $6L+3$\,dB & 3 & 9 & 15 & 21\\
+in Bit (6\,dB pro Bit) & 0.5 & 1.5 & 2.5 & 3.5\\
+\bottomrule
+\end{tabularx}}
+\stern Meist in SC-Technik: $C$-Verhältnisse sind im IC genau, die Zeitkonstante folgt dem Takt. Für langsame Signale mit hoher Auflösung (Brücke, Temperatur, Audio), nutzbar bis weit unter $f_s/2$.
+\thema{\stern MEMS-Beschleunigungssensor im Regelkreis} Aus $a$ wird durch zweimal Integrieren die Auslenkung $x$, kapazitiv gemessen \siehe{sec:capphase}. Eine elektrostatische Kraft hält die Masse in der Ruhelage, der Bitstrom ist das Mass für $a$ (Sigma-Delta-Prinzip). Zwei Integratoren drehen $-180\grad$: Ein Lead-Kompensator hebt die Phase und stabilisiert die Schleife.
+
+\subsection{Konstanten und Normreihen}\label{sec:konst}
+{\small
+\begin{tabularx}{\linewidth}{@{}lXlX@{}}
+$\varepsilon_0$ & 8.854\,pF/m & $k$ & $1.38\cdot10^{-23}$\,J/K\\
+$q$ & $1.602\cdot10^{-19}$\,C & $g$ & 9.81\,m/s$^2$\\
+$0\degC$ & 273.15\,K & $c_{Luft}$ & 344\,m/s bei $20\degC$\\
+\end{tabularx}
+\stern\textbf{E12:} 10 12 15 18 22 27 33 39 47 56 68 82. \textbf{E24} zusätzlich: 11 13 16 20 24 30 36 43 51 62 75 91.\par}
+
+\subsection{Typische Werte zur Kontrolle}\label{sec:typisch}
+{\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Opamp & $A_0$ 80--140\,dB, $\GBP$ 1--100\,MHz, $\Vos$ 0.1--5\,mV, mit Autozero oder Chopper unter 10\,$\mu$V\\
+Slew Rate & VFA 0.5--100\,V/$\mu$s, CFA über 1000\,V/$\mu$s\\
+Kapazitiver Sensor & $C_0$ 1--200\,pF, $\Delta C$ fF bis pF, CDC löst unter 1\,fF auf\\
+Piezo 40\,kHz & $C_d$ 2\,nF, $C_s$ 0.08--0.4\,nF, $L_s$ 40--190\,mH, $R_s$ 0.3--1\,k$\Omega$, $Q$ 20--100\\
+Ultraschall & Sender 100--120\,dB, Echo aus 1\,m nach 5.8\,ms mit wenigen mV\\
+Messbrücke & 5--30\,mV bei Nennlast, $G$ 60--500\\
+Photodiode & nA bis $\mu$A, $R_f$ 10\,k$\Omega$ bis 10\,M$\Omega$, $C_f$ 0.1--10\,pF\\
+OTA & $g_m=20\,\frac{1}{\mathrm V}\cdot I_B$: 1\,mA gibt 20\,mA/V\\
+Thermoelement & 4\,mV pro 100\,K (Typ K)\\
+\bottomrule
+\end{tabularx}\par}
+
+\subsection{Weitere Begriffe und Anwendungen}\label{sec:begriffe}
+\stern\textbf{CML:} Logik mit Differenzstufen. Ein konstanter Strom $I$ wird zwischen zwei Lastwiderständen $R$ umgeschaltet: Hub pro Ausgang $IR$, differentiell $V_{pp}=2\,IR$, Umladen grob $t=\frac{C\,\Delta V}{I}$, genau mit $\tau=RC$ (Kreuzung nach $0.69\,\tau$). Schneller und störungsärmer als CMOS (kleiner Hub, konstanter Speisestrom), aber dauernd Leistung und zwei Leitungen.\\
+\stern\textbf{VHDL-AMS:} analoge, digitale und mechanische Teile gemeinsam modellieren und simulieren. \texttt{quantity v across i through a to b}: Zweig von a nach b, \texttt{electrical\_ref}: Masse, \texttt{==}: Gleichung, \texttt{v\textquotesingle dot}: Ableitung. \texttt{i==v/R} ist ein Widerstand, \texttt{i==C*v\textquotesingle dot} ein Kondensator.\\
+\stern\textbf{0.35-$\mu$m-Technologie:} kleinste Gatelänge der MOSFET.
+
+\textbf{Ultraschall in der Medizin:} 1--40\,MHz. Höhere Frequenz heisst feinere Auflösung, aber weniger Tiefe (ca.\ 1\,dB pro cm und MHz). Gel koppelt an, Time-Gain-Control verstärkt späte Echos mehr, Beamforming lenkt den Strahl mit Verzögerungen pro Element.
+
+\textbf{Vortex-Durchfluss:} Wirbelfrequenz $\sim v$, gemessen mit einem Differentialkondensator ($C_0$ bis 200\,pF, $\Delta C$ ab 60\,aF): kompensieren, dann CDC. \textbf{Schiebelehre:} 8 Zonen zu $45\grad$ grob, dazwischen fein aus dem Verhältnis der Nachbarsignale.
+
+\textbf{Druck:} $p+\rho gz+\frac\rho2u^2=$ konst.\ (Bernoulli). Luftdruck: 1\,hPa pro 8\,m, genauer $p_0\,e^{-H/8.4\,\mathrm{km}}$. 1\,mmHg $=133$\,Pa.
+
+\textbf{Platin Klasse A:} $\pm(0.15+0.002\abs\vartheta)$\,K, \textbf{B:} $\pm(0.30+0.005\abs\vartheta)$\,K.
+
+{\small\textbf{Thermoelemente:} E NiCr/CuNi, J Fe/CuNi, K NiCr/Ni, T Cu/CuNi, S PtRh/Pt.\par}

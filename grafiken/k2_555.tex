@@ -1,0 +1,15 @@
+% RC-Oszillator mit 555: Beschaltung und Spannung am Kondensator
+\begin{tikzpicture}[schaltung]
+  \pic at (0,21) {speisung}; \node[above,inner sep=0.6mm] at (0,21) {$V_{DD}$};
+  \draw (0,21) to[R'=$R_1$] (0,12.8) to[R'=$R_2$] (0,4.6) to[C'=$C_1$] (0,-1); \pic at (0,-1) {masse};
+  \draw[blau] (0,12.8) -- (4,12.8) node[klemme=right:DIS]{} (0,4.6) -- (4,4.6) node[klemme=right:{TH, TR}]{};
+  \knoten{(0,12.8),(0,4.6)}
+  \begin{scope}[shift={(26,-2)},x=9.2mm,y=21mm]
+    \draw[grau,densely dashed,line width=0.35pt] (0,0.333) -- (5.75,0.333) (0,0.667) -- (5.75,0.667);
+    \node[left,inner sep=0.6mm] at (0,0.333) {$\frac13V_{DD}$}; \node[left,inner sep=0.6mm] at (0,0.667) {$\frac23V_{DD}$};
+    \draw[achse] (0,0) -- (5.9,0) node[below left=-1pt and -3pt] {$t$}; \draw[achse] (0,0) -- (0,1.12) node[right=-1pt] {$V_C$};
+    \draw[sig] plot[domain=0:1.7,samples=30] (\x,{1-0.6667*exp(-\x/1.7*0.6931)}) -- plot[domain=0:0.95,samples=20] (1.7+\x,{0.6667*exp(-\x/0.95*0.6931)}) -- plot[domain=0:1.7,samples=30] (2.65+\x,{1-0.6667*exp(-\x/1.7*0.6931)}) -- plot[domain=0:0.95,samples=20] (4.35+\x,{0.6667*exp(-\x/0.95*0.6931)});
+    \draw[mass] (0,0.88) -- node[above=-1pt] {$T_L$} (1.7,0.88); \draw[mass] (1.7,0.88) -- node[above=-1pt] {$T_D$} (2.65,0.88);
+    \draw[grau,line width=0.3pt] (1.7,0.667)--(1.7,0.93) (2.65,0.333)--(2.65,0.93);
+  \end{scope}
+\end{tikzpicture}

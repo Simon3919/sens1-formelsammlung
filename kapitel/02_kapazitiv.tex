@@ -1,0 +1,92 @@
+% Kapitel 2: Kapazitive Sensoren
+\section{Kapazitive Sensoren}\label{kap:kap}
+\subsection{Kapazität berechnen}\label{sec:kapazitaet}
+\begin{formel}
+Platten\enspace $\displaystyle C=\varepsilon_0\varepsilon_r\frac Ad$\hfill Differentialkondensator\enspace $\displaystyle \frac{C_1-C_2}{C_1+C_2}=\frac{x}{d_0}$
+\end{formel}
+\grafik{k2_elektroden}
+\textbf{Single Sensor:} Der geerdete Körper ist die Gegenelektrode, $C$ steigt beim Annähern. \textbf{Shield:} aktiv auf \emph{gleichem Potential wie die Elektrode} (nicht GND). Er gibt die Richtung vor, hält Störungen ab und macht parasitäre $C$ unwirksam.
+
+{\small $\varepsilon_r$: Luft 1, PVC 3, Plexiglas 3.2, FR4 4.8, Glas 5--7, Si 12, Wasser 80.\par}
+
+\subsection{Messmethoden im Vergleich}\label{sec:capmethoden}
+Typisch: grosse Grundkapazität, kleine Änderung, grosse Toleranz. Darum abgleichen, kompensieren oder relativ messen.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{27mm}X@{}}
+\toprule
+\stern Methode & Vorteile & Grenzen\\ \midrule
+Stromquelle, Zeit & einfach, gut im IC & kleine $C$ brauchen sehr kleine Ströme\\
+RC-Oszillator, 555 & sehr einfach, \textmu C genügt & $R$, Schwellen, Verzögerungen driften, grosse Toleranz\\
+LC-Oszillator & wenig Energie, hohe Auflösung & externe Spule, $f\sim1/\sqrt C$ nichtlinear\\
+Ladungsverstärker & linear in $C_x$, gut im IC & grosses $C_0$ braucht Kompensation, $\Vos$, Settling\\
+CDC, Ladungsbilanz & direkt digital, höchste Auflösung & $N$ Takte Messzeit, nur langsame Signale\\
+Kapazitiver Teiler & kleine $\Delta C$ auf grossem $C_0$ & sehr kleine Spannung, $C_p$ schwächt\\
+Phase, Lock-In & unterdrückt Störungen & $\Delta R$ wirkt wie $\Delta C$, Referenzpfad\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Zeit und Frequenz messen}\label{sec:zeit}
+\begin{formel}
+\stern Stromquelle:\enspace $\displaystyle V=\frac{I_0\,t}{C},\quad \frac{C_x}{C_{ref}}=\frac{t_x}{t_{ref}}$\\[2pt]
+RC allgemein:\enspace $\displaystyle t=RC\,\ln\frac{V_\infty-V_{Start}}{V_\infty-V_{Ende}}$
+\end{formel}
+$V_\infty$ ist der Endwert der Exponentialfunktion (laden: $V_{DD}$, entladen: 0), nicht die Schwelle. Schmitt-Trigger-Oszillator mit Schwellen $\pm\beta V_{max}$: $T=2RC\ln\frac{1+\beta}{1-\beta}$. 
+
+\stern\textbf{Timer 555:} Unter $\frac13V_{DD}$ setzt Komparator $K_1$ das Latch ($K_1{=}1$, $K_2{=}0$, $Q{=}1$, $\overline Q{=}0$): DIS ist offen, laden mit $\tau=(R_1{+}R_2)C_1$. Über $\frac23V_{DD}$ umgekehrt: DIS an Masse, entladen mit $\tau=R_2C_1$.
+\grafik*{k2_555}
+\begin{formel}
+\stern$T_L=\ln2\cdot C_1(R_1+R_2)$\hfill $T_D=\ln2\cdot C_1R_2$\\[2pt]
+$\displaystyle f=\frac{1}{T_L+T_D}=\frac{1.44}{C_1(R_1+2R_2)}$\hfill Tastgrad\enspace $\displaystyle\frac{R_1+R_2}{R_1+2R_2}$
+\end{formel}
+\stern Real hängt $f$ doch von $V_{DD}$ ab: $\Vos$ der Komparatoren, Verzögerung von Komparatoren und Latch, $R_{on}$ von DIS. Die Verzögerungen begrenzen $f_{max}$.
+
+\textbf{LC-Oszillator:} $f_0=\frac{1}{2\pi\sqrt{LC_{tot}}}$, $Q=\frac{1}{R_s}\sqrt{\frac LC}$ \siehe{sec:guete}. $C_{tot}$ enthält Sensor, fixes $C$ und Parasitäre. Colpitts: $C=\frac{C_1C_2}{C_1+C_2}$, Verstärkung mindestens $C_2/C_1$ ($C_1$ am Ausgang).
+\begin{rezept}{\stern Auflösung einer Zeitmessung}
+$\delta T=\frac{\delta C}{C}\,T$ berechnen (nötiger Takt $\frac{1}{\delta T}$). Mit vorhandenem Takt über $M=t_{clk}/\delta T$ Perioden zählen (aufrunden), Messzeit $M\,T\approx t_{clk}\frac{C}{\delta C}$. Beim LC-Oszillator doppelt so lang, weil $\frac{\delta f}{f}=-\frac12\frac{\delta C}{C}$.
+\end{rezept}
+
+\subsection{Ladungsverstärker (Switched Capacitor)}\label{sec:ladung}
+\grafik*{k2_ladung}
+\begin{formel}
+\stern$\displaystyle V_{out}=V_A-\frac{C_x}{C_{int}}(V_{REF}-V_A)$\quad unabhängig von $C_{par}$\\[2pt]
+\stern Auflösung:\enspace $\displaystyle \delta C=\delta V_{out}\,\frac{C_{int}}{V_{REF}-V_A}$
+\end{formel}
+PH0: $C_x$ auf $V_{REF}$ laden, $C_{int}$ kurzschliessen. PH1: $C_x$ gibt $C_x(V_{REF}-V_A)$ an $C_{int}$ (auch $C_{ref}$) ab. Beitrag weiterer Pfade zu $V_{out}$, je nach Schalterfolge:
+\grafik*{k2_vorzeichen}
+\begin{rezept}{\stern Ausgangsspannung jeder SC-Schaltung}
+\begin{enumerate}
+\item Pro Phase ein Ersatzbild mit den geschlossenen Schaltern.
+\item Rückkopplung geschlossen: $V_{opn}=V_A$, real $V_A+\Vos$.
+\item Ende PH0: Ladung jeder Platte, die \emph{in PH1} an opn liegt: $C\,(V_{Platte}-V_{andere\,Seite})$.
+\item PH1: Alle diese Platten liegen auf $V_{opn}$, die Summe der Ladungen bleibt gleich. Nach $V_{out}$ auflösen.
+\item Kontrolle mit den drei Fällen im Bild, dann Speisung prüfen. Ohne Reset addieren sich die Beiträge pro Takt.
+\end{enumerate}
+\end{rezept}
+\thema{\stern Kompensation} Grundkapazität $C_0$ mit gegenphasigem $C_2$ abziehen: $V_{out}=V_A-\frac{C_x-C_2}{C_{int}}(V_{REF}-V_A)$. $C_{int}$ kann dann kleiner, die Auflösung höher sein: 1\,mV am Ausgang, $C_{int}=5$\,pF und $V_{REF}-V_A=2.5$\,V geben $\delta C=2$\,fF.
+\begin{formel}
+\stern Offset am Ausgang:\enspace $\displaystyle \Vos\Big(1+\frac{\sum C}{C_{int}}\Big)$ in PH1, $\Vos$ im Reset\\[2pt]
+\stern$\displaystyle \Tfb=\frac{C_{int}}{C_{int}+\sum C+C_{par}}$\hfill $\displaystyle\tau=\frac{1}{2\pi f_{3dB}}=\frac{1}{2\pi\,\Tfb\,\GBP}$
+\end{formel}
+$\sum C$: alle in PH1 zugeschalteten Kapazitäten ($C_x$, $C_2$), im Reset ist $\Tfb=1$. $C_{par}$ an opn verkleinert $\Tfb$ und bremst. $\frac{\Vos}{\Tfb}$ samt $C_{par}$ ist die obere Grenze für den Offset (exakt nur, wenn opn vorher auf $V_A$ lag). Einschwingen auf 1\,\%: $4.6\,\tau$, auf 0.1\,\%: $6.9\,\tau$. Überlappende Schalter verlieren Ladung.
+\begin{beispiel}{Kompensierter Ladungsverstärker}
+$C_x=12$, $C_2=10$, $C_{int}=4$\,pF, $V_A=2.5$\,V, $V_{REF}=5$\,V\\
+$V_{out}=2.5\ein V-\frac{12-10}{4}\cdot2.5\ein V=1.25$\,V\\
+$\Vos=2$\,mV:\enspace $2\ein{mV}\cdot(1+\frac{22}{4})=13$\,mV am Ausgang\\
+$\GBP=10$\,MHz:\enspace $\Tfb=\frac{4}{26}$, $\tau=0.10\ein{\mu s}$, auf 0.1\,\% nach $0.71\ein{\mu s}$
+\end{beispiel}
+
+\subsection{CDC: Ladungsbilanz statt Spannung}\label{sec:cdc}
+\grafik*{k2_cdc}
+\begin{formel}
+\stern$\displaystyle C_x=\frac nN\,C_{ref}$,\qquad Auflösung $\displaystyle\frac{C_{ref}}{N}$,\qquad Messzeit $\displaystyle\frac{N}{f_{clk}}$
+\end{formel}
+\stern Sigma-Delta-Modulator 1.\ Ordnung \siehe{sec:sigma}: $C_x$ zieht den Integrator jeden Takt nach unten. Unter $V_A$ gibt der Komparator 1 aus und $C_{ref}$ (gegenphasig) hebt ihn wieder an. $n$ = Anzahl Einsen in $N$ Takten. Nur möglich für $0<C_x<C_{ref}$. Mit Kompensation $C_d$: $C_x=C_d+\frac nN C_{ref}$.
+
+\subsection{Teiler, Phase, Synchrondemodulation}\label{sec:capphase}
+\begin{formel}
+Differentialsensor, mit $\pm V_0$ gegenphasig getrieben:\\[1pt]
+\stern$\displaystyle V_x=V_0\,\frac{C_1-C_2}{C_1+C_2+C_p}$\qquad allgemein\enspace $\displaystyle V_x=\frac{\sum C_i\,\Delta V_i}{C_{tot}}$
+\end{formel}
+\stern Anregung mit Rechteck, danach synchron mit $\pm1$ multiplizieren und mitteln: Offset und 1/f-Rauschen liegen dann bei $f_{clk}$ und fallen weg. Speisung über $R$: $\delta\varphi\approx-\omega_0R\,\delta C$ \siehe{sec:rcsensor}.
+\thema{Füllstand} $h_W=h_R\,\frac{C_{LEV}-C_{LEV}(0)}{C_{RL}-C_{RE}}$ ($h_R$: Höhe der Referenz). RL immer im Wasser kompensiert $\varepsilon_r$ und Wand, RE immer in Luft die Umgebung. Gegenelektrode gegenphasig statt GND: Der Einfluss einer Hand fällt weg.

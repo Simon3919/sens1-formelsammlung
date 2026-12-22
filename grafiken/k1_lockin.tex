@@ -1,0 +1,18 @@
+% Lock-In-Prinzip: I/Q-Demodulation und Zeigerbild
+\begin{tikzpicture}[schaltung]
+  \draw (-1,0) node[klemme=left:$V_{IN}$]{} -- (4,0) (4,-5.2) -- (4,5.2);
+  \draw[->] (4,5.2) -- (9.1,5.2); \draw[->] (4,-5.2) -- (9.1,-5.2);
+  \pic at (11,5.2) {mischer}; \pic at (11,-5.2) {mischer};
+  \node[block,minimum width=15.5mm] (a) at (24,5.2) {TP oder $\int$}; \node[block,minimum width=15.5mm] (b) at (24,-5.2) {TP oder $\int$};
+  \draw[->] (12.9,5.2) -- (a); \draw[->] (12.9,-5.2) -- (b);
+  \draw (a) -- (34,5.2) node[klemme=right:$I$]{}; \draw (b) -- (34,-5.2) node[klemme=right:$Q$]{};
+  \draw[blau,->] (11,10.4) node[above,inner sep=0.5mm] {$c_I=A_c\sin(\omega_ct)$} -- (11,7.1); \draw[blau,->] (11,-10.4) node[below,inner sep=0.5mm] {$c_Q=A_c\cos(\omega_ct)$} -- (11,-7.1);
+  \knoten{(4,0)}
+  % Zeiger
+  \begin{scope}[shift={(50,-8)}]
+    \draw[achse] (-1.5,0) -- (23,0) node[below,inner sep=0.8mm] {$I$}; \draw[achse] (0,-1.5) -- (0,17) node[left,inner sep=0.8mm] {$Q$};
+    \draw[grau,densely dashed,line width=0.35pt] (16.5,0) -- (16.5,12) -- (0,12);
+    \draw[sig,->] (0,0) -- node[above,sloped,inner sep=0.5mm] {$\frac{A_cA_0}{2}$} (16.5,12);
+    \draw[orange] (6.2,0) arc[start angle=0,end angle=36,radius=6.2]; \node[orange] at (18:4.4) {$\varphi$};
+  \end{scope}
+\end{tikzpicture}

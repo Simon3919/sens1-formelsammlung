@@ -1,0 +1,22 @@
+% Asymptotische Betraege: Integrator (links), Differenzierer bzw. TIA (rechts)
+\begin{tikzpicture}
+\begin{axis}[fsplot,font=\scriptsize,name=i,width=5.05cm,height=3.55cm,xmode=log,xmin=0.3,xmax=2e7,ymin=-45,ymax=105,ytick={0,80},yticklabels={0,$A_0$},grid=none,
+   xtick={10,1e5,1e6},xticklabels={$\frac{f_i}{A_0}$,$f_i$,$\GBP$},clip=true,title={Integrator, $f_i=\frac{1}{2\pi R_1C_f}$},title style={font=\scriptsize,yshift=-1.6ex}]
+  \addplot[haupt] coordinates {(0.3,82)(100,82)(2e7,-24)};
+  \addplot[orange,densely dashed] coordinates {(1,100)(6.5e6,-36.3)};
+  \addplot[blau] coordinates {(0.3,78)(10,78)(1e6,-22)(4e6,-46)};
+  \draw[black!25] (axis cs:0.3,0) -- (axis cs:2e7,0);
+  \node[font=\scriptsize,haupt,right] at (axis cs:2e3,66) {$\Aol$}; \node[font=\scriptsize,orange,right=-1pt] at (axis cs:3.5,95) {ideal};
+  \node[font=\scriptsize,blau,left] at (axis cs:2.5e3,18) {real};
+\end{axis}
+\begin{axis}[fsplot,font=\scriptsize,at={(i.south east)},anchor=south west,xshift=6mm,width=5.05cm,height=3.55cm,xmode=log,xmin=30,xmax=2e7,ymin=-45,ymax=105,ytick={0,80},yticklabels={0,$A_0$},grid=none,
+   xtick={1e3,3.16e4,1e6},xticklabels={$f_{RC}$,$f_x$,$\GBP$},clip=true,title={Differenzierer, $f_{RC}=\frac{1}{2\pi R_fC_1}$},title style={font=\scriptsize,yshift=-1.6ex}]
+  \addplot[haupt] coordinates {(30,80)(100,80)(2e7,-26)};
+  \addplot[orange,densely dashed] coordinates {(30,-30.5)(1e3,0)(1e6,60)(3e7,89.5)};
+  \addplot[blau] coordinates {(30,-32.5)(1e3,-2)(3.16e4,28)(2e7,-28)};
+  \draw[black!25] (axis cs:30,0) -- (axis cs:2e7,0);
+  \draw[rot,densely dotted,semithick] plot[smooth] coordinates {(axis cs:1.5e4,24)(axis cs:2.7e4,42)(axis cs:3.16e4,58)(axis cs:3.7e4,42)(axis cs:6.5e4,23)};
+  \node[font=\scriptsize,haupt,right] at (axis cs:5.0e2,77) {$\Aol$}; \node[font=\scriptsize,orange,left=-1pt] at (axis cs:4.5e6,83) {ideal};
+  \node[font=\scriptsize,blau,right=0pt] at (axis cs:6e2,-28) {mit $C_f$}; \node[font=\scriptsize,rot,above=-2pt] at (axis cs:4.5e4,59) {ohne $C_f$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% Allgemeine Beschaltung (Z1, Zf) und zugehoeriger Regelkreis
+\begin{tikzpicture}[schaltung,baseline=(current bounding box.center)]
+  \pic at (0,0) {opv};
+  \draw (-15.8,3.8) node[klemme=left:$V_{in1}$]{} to[R=$Z_1$] (-6,3.8) (0,1.8) -- (-6,1.8) -- (-6,7.2) to[R=$Z_f$] (8,7.2) -- (8,0);
+  \draw (6.2,0) -- (10.6,0) node[klemme=right:$V_{out}$]{};
+  \draw (-15.8,-1.8) node[klemme=left:$V_{in0}$]{} to[V'=\textcolor{blau}{$\Vos$}] (-6,-1.8) -- (0,-1.8);
+  \knoten{(-6,3.8),(8,0)}
+  \node[grau,font=\tiny,above right,inner sep=0.4mm] at (-5.8,1.8) {opn}; \node[grau,font=\tiny,below right,inner sep=0.5mm] at (-5.8,-1.8) {opp};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[schaltung,baseline=(current bounding box.center)]
+  \node[inner sep=0.6mm] (in) at (0,0) {$V_{in1}$}; \node[block] (ti) at (9.4,0) {$\Tin$}; \pic at (18.6,0) {summe}; \node[block] (a) at (29.2,0) {$\Aol$};
+  \node[block] (b) at (25.4,-8) {$\beta$}; \node[inner sep=0.6mm] (out) at (40.4,0) {$V_{out}$};
+  \draw[->] (in) -- (ti); \draw[->] (ti) -- node[above,inner sep=0.5mm,pos=0.4] {$-$} (17.1,0); \draw[->] (20.1,0) -- node[above,inner sep=0.8mm,pos=0.55] {$V_d$} (a); \draw[->] (a) -- (out);
+  \draw[->] (35,0) |- (b); \draw[->] (b) -| node[left,inner sep=0.6mm,pos=0.84] {$-$} (18.6,-1.5); \knoten{(35,0)}
+  \draw[->] (18.6,6.4) node[above,inner sep=0.6mm] {$V_{in0}+\Vos$} -- node[right,inner sep=0.8mm,pos=0.38] {$+$} (18.6,1.5);
+\end{tikzpicture}

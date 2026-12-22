@@ -1,0 +1,10 @@
+% Transimpedanzverstaerker mit Photodiode
+\begin{tikzpicture}[schaltung]
+  \pic at (0,0) {opv}; \draw (0,-1.8) -- (-2,-1.8); \pic at (-2,-1.8) {masse};
+  \draw (-23.4,1.8) -- (0,1.8) (-2.8,1.8) -- (-2.8,10) to[R=$R_f$] (8,10) -- (8,0) (-2.8,5.5) to[Cs=$C_f$] (8,5.5);
+  \draw (6.2,0) -- (11.4,0) node[klemme=right:$V_{out}$]{};
+  \draw (-11.6,1.8) to[C=$C_{in}$] (-11.6,-5); \pic at (-11.6,-5) {masse};
+  \draw (-23.4,-5) to[PD] (-23.4,1.8); \pic at (-23.4,-5) {masse};
+  \draw[blau,->] (-20,3.1) -- node[above,inner sep=0.9mm] {$I_{in}$} (-15,3.1);
+  \knoten{(-11.6,1.8),(-2.8,1.8),(-2.8,5.5),(8,5.5),(8,0)}
+\end{tikzpicture}

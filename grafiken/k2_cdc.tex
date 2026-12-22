@@ -1,0 +1,16 @@
+% Capacitance-to-Digital-Converter (Ladungsausgleich)
+\begin{tikzpicture}[schaltung]
+  \pic at (0,0) {opv}; \draw (0,-1.8) -- (-2,-1.8); \pic at (-2,-1.8) {masse};
+  \draw (-4.6,1.8) -- (0,1.8) (-4.6,1.8) -- (-4.6,6.6) to[C=$C_{int}$] (8,6.6) -- (8,0);
+  % Sensorpfad
+  \draw (-18.6,1.8) node[klemme=left:$V_{REF}$]{} to[S=\ph0] (-11.6,1.8) to[S=\ph1] (-4.6,1.8);
+  \draw (-11.6,1.8) to[Cv=$C_x$] (-11.6,-4); \pic at (-11.6,-4) {masse};
+  % Referenzpfad
+  \draw (-27.6,-10) node[klemme=left:$V_{REF}$]{} to[S=\ph0] (-20.6,-10) to[C=$C_{ref}$] (-12.6,-10) to[S=\ph1] (-4.6,-10) -- (-4.6,1.8);
+  \draw (-20.6,-10) to[S'=\ph1] (-20.6,-16.4) (-12.6,-10) to[S'=\ph0] (-12.6,-16.4); \pic at (-20.6,-16.4) {masse}; \pic at (-12.6,-16.4) {masse};
+  % Komparator und Zaehler
+  \draw (6.2,0) -- (12,0); \pic at (12,-1.8) {opv}; \draw (12,-3.6) -- (10,-3.6); \pic at (10,-3.6) {masse};
+  \node[block,anchor=west,align=center,minimum width=13mm] (z) at (25,-1.8) {Zähler\\$n$ und $N$}; \draw[->] (18.2,-1.8) -- (z);
+  \draw[rot,->] (20.8,-1.8) -- (20.8,-14.6) -- (-8.6,-14.6) -- (-8.6,-10.8); \node[rot,above,inner sep=0.7mm] at (9.5,-14.6) {1: $C_{ref}$ zuschalten};
+  \knoten{(-4.6,1.8),(-11.6,1.8),(-20.6,-10),(-12.6,-10),(8,0),(20.8,-1.8)}
+\end{tikzpicture}

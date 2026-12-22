@@ -1,0 +1,16 @@
+% Saitensensor: stromdurchflossene Saite im Magnetfeld, Kennlinie f(F)
+\begin{tikzpicture}[font=\scriptsize,semithick,scale=0.82,baseline=(current bounding box.center)]
+  \fill[black!6,rounded corners=0.8mm] (0.5,-0.78) rectangle (3.1,0.78);
+  \foreach \x in {0.72,1.17,2.48,2.9} \foreach \y in {-0.55,0.55} \draw[black!50,line width=0.35pt] (\x,\y) circle (0.08) (\x-0.055,\y-0.055) -- (\x+0.055,\y+0.055) (\x-0.055,\y+0.055) -- (\x+0.055,\y-0.055);
+  \fill[haupt!75] (-0.15,-0.35) rectangle (0.12,0.35) (3.48,-0.35) rectangle (3.75,0.35);
+  \draw[blau!35] (0.12,0) sin (1.8,0.3) cos (3.48,0) (0.12,0) sin (1.8,-0.3) cos (3.48,0);
+  \draw[blau,thick] (0.12,0) -- (3.48,0); \draw[blau,->] (0.17,0.15) -- node[above=0.6pt] {$I$} (0.6,0.15);
+  \draw[orange,very thick,->] (-0.2,0) -- (-0.65,0) node[above] {$\Psi$}; \draw[orange,very thick,->] (3.8,0) -- (4.25,0) node[above] {$\Psi$};
+  \draw[orange,->] (1.8,0.03) -- node[right=-1pt,pos=0.82] {$F_L$} (1.8,0.7); \node[black!60] at (1.8,0.97) {$B$ zeigt in die Ebene}; \draw[mass] (0.12,-1.12) -- node[fill=white,inner sep=1pt] {$L$} (3.48,-1.12);
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[fsplot,font=\scriptsize,width=4.6cm,height=3.05cm,xmin=-60,xmax=92,ymin=8,ymax=20.5,xtick={-30,0,60},ytick={10,12,14,16,18},ylabel={$f_0$ [kHz]},ylabel style={yshift=-3pt},xlabel={$F$ [N]},xlabel style={yshift=2pt},clip=false]
+  \fill[blau,fill opacity=0.1] (axis cs:-30,8) rectangle (axis cs:60,20);
+  \addplot[blau,domain=-50:84,samples=60] {16.5*sqrt(1-x/133)};
+\end{axis}
+\end{tikzpicture}

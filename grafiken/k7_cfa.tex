@@ -1,0 +1,10 @@
+% Modell des Current-Feedback-Amplifiers
+\begin{tikzpicture}[schaltung]
+  \draw[black!35,densely dashed,rounded corners=1.5mm] (-1.6,-10.7) rectangle (45,4.6); \node[grau,below,inner sep=0.9mm] at (14.5,4.6) {CFA};
+  \pic at (0,0) {puffer=1}; \pic at (39,0) {puffer=1};
+  \draw (-7.4,0) node[klemme=left:$V_{in}$]{} -- (0,0) (3.9,0) -- (8,0) -- (8,-12.9); \node[grau,font=\tiny,above,inner sep=0.5mm] at (-4.25,0) {opp};
+  \draw[blau,->] (9.2,-1.6) -- node[right,inner sep=0.8mm] {$i_e$} (9.2,-6);
+  \draw (19,-7.8) to[Ig=$i_e$] (19,0) -- (39,0) (25.4,0) to[R=$R_t$] (25.4,-7.8) (33.4,0) to[C=$C_c$] (33.4,-7.8) (19,-7.8) -- (33.4,-7.8); \pic at (25.4,-7.8) {masse};
+  \draw (42.9,0) -- (51,0) node[klemme=right:$V_{out}$]{} (48,0) -- (48,-12.9) to[R=$R_2$] (8,-12.9) to[R=$R_1$] (-3,-12.9); \pic at (-3,-12.9) {masse};
+  \knoten{(25.4,0),(33.4,0),(25.4,-7.8),(48,0),(8,-12.9)} \node[grau,font=\tiny,below right,inner sep=0.5mm] at (8,-12.9) {opn}; \node[blau,above,inner sep=0.8mm] at (29.4,0) {$Z_t$}; \node[grau,font=\tiny,below,inner sep=0.6mm] at (29.4,0) {TZ};
+\end{tikzpicture}

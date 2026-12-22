@@ -1,0 +1,14 @@
+% Einfachster Synchrongleichrichter (+1/-1) mit Integrator
+\begin{tikzpicture}[schaltung]
+  \pic at (0,0) {opv};
+  \draw (-15.5,0) node[klemme=left:$V_{in}$]{} -- (-12.5,0) (-12.5,1.8) -- (-12.5,-1.8);
+  \draw (-12.5,1.8) to[R=$R$] (-3,1.8) -- (0,1.8) (-12.5,-1.8) to[R'=$R$] (-3,-1.8) -- (0,-1.8);
+  \draw (-3,1.8) -- (-3,6.4) to[R=$R$] (8,6.4) -- (8,0);
+  \draw (-3,-1.8) to[S] (-3,-8.2); \pic at (-3,-8.2) {masse};
+  \node[blau,right,align=left,inner sep=0pt] at (0,-7) {offen: $\times(+1)$\\zu: $\times(-1)$};
+  \draw (6.2,0) -- (8,0) to[R=$R_0$] (17.5,0) -- (20.5,0);
+  \pic at (20.5,-1.8) {opv}; \draw (20.5,-3.6) -- (18.5,-3.6); \pic at (18.5,-3.6) {masse};
+  \draw (17.5,0) -- (17.5,10.2) to[S=Reset] (28.6,10.2) -- (28.6,-1.8) (17.5,4.6) to[C=$C_1$] (28.6,4.6);
+  \draw (26.7,-1.8) -- (31.5,-1.8) node[klemme=right:$V_{int}$]{};
+  \knoten{(-12.5,0),(-3,1.8),(-3,-1.8),(8,0),(17.5,0),(17.5,4.6),(28.6,4.6),(28.6,-1.8)}
+\end{tikzpicture}

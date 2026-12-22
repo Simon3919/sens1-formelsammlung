@@ -1,0 +1,18 @@
+% Differenzstufe und Stromaufteilung (tanh)
+\begin{tikzpicture}[schaltung,baseline=(current bounding box.center)]
+  \pic at (0,0) {npn}; \pic[xscale=-1] at (17,0) {npn};
+  \draw (-2,0) -- (-3.6,0) node[klemme=left:$V_{B1}$]{} (19,0) -- (20.6,0) node[klemme=right:$V_{B2}$]{};
+  \draw (2.2,-3.4) -- (14.8,-3.4) (8.5,-3.4) to[I=$I_B$] (8.5,-10.6); \pic at (8.5,-10.6) {masse};
+  \draw (2.2,3.4) -- (2.2,6) to[R=$R_C$] (2.2,14) (14.8,3.4) -- (14.8,6) to[R'=$R_C$] (14.8,14);
+  \foreach \x in {2.2,14.8} \pic at (\x,14) {speisung}; \node at (8.5,14) {$V_{CC}$};
+  \draw[blau,->] (3.5,6) -- node[right,inner sep=0.6mm] {$I_{C1}$} (3.5,2.8); \draw[orange,->] (16.1,6) -- node[right,inner sep=0.6mm] {$I_{C2}$} (16.1,2.8);
+  \knoten{(8.5,-3.4)}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[fsplot,font=\scriptsize,width=5.4cm,height=3.35cm,xmin=-150,xmax=158,ymin=0,ymax=1.13,xtick={-100,0,100},ytick={0,0.5,1},yticklabels={0,$\frac{I_B}{2}$,$I_B$},xlabel={$V_D=V_{B1}-V_{B2}$ [mV]},xlabel style={yshift=2pt},clip=false]
+  \fill[black!7] (axis cs:-10,0) rectangle (axis cs:10,1.05);
+  \addplot[blau,domain=-150:150,samples=81] {1/(1+exp(-x/25))}; \addplot[orange,domain=-150:150,samples=81] {1/(1+exp(x/25))};
+  \node[wort,text=blau] at (axis cs:122,0.80) {$I_{C1}$}; \node[wort,text=orange] at (axis cs:-118,0.80) {$I_{C2}$};
+  \node[grau,fill=white,inner sep=0.6pt] at (axis cs:0,1.13) {linear $\pm10$\,mV};
+\end{axis}
+\end{tikzpicture}

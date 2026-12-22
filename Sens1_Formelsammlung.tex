@@ -1,0 +1,40 @@
+% ============================================================================
+%  Formelsammlung Sensorik 1 (Sens1), OST
+%  Autor:  Simon Widmer
+%  Dozent: Prof. Guido Keel
+%
+%  Kompilieren:  latexmk Sens1_Formelsammlung.tex   (Hilfsdateien landen in build/)
+%                (oder 3x pdflatex, damit Verweise und Navigation stimmen)
+%  Aufbau:       praeambel.tex     Pakete, Farben, Boxen, Makros, TikZ-Bausteine
+%                schaltzeichen.tex Schaltzeichen für alle Schaltungen, mit Anleitung
+%                kapitel/*.tex     ein File pro Kapitel
+%                grafiken/*.tex    ein File pro Bild, einbinden mit \grafik{name}
+%                titelbild.tex     wählt die Grafik der Titelbox aus titelbilder/
+%  Seitenlimit:  Die Prüfung erlaubt eine Zusammenfassung von maximal 10 Seiten.
+%  Anpassen:     Boxen    formel / rezept / achtung / beispiel
+%                Makros   \eng{englischer Begriff}, \siehe{label}, \thema{Titel}
+%                Stern    \stern in der Zeile, \grafik*{name} beim Bild,
+%                         aber nie in \section oder \subsection
+%                Farben   alle zuoberst in praeambel.tex
+%                Neues Kapitel: File hier einbinden und in praeambel.tex bei
+%                \navigation einen Eintrag ergänzen
+% ============================================================================
+\documentclass[9pt,a4paper,landscape]{extarticle}
+\input{praeambel}
+\title{Sens1 Formelsammlung}
+\author{Simon Widmer}
+
+\begin{document}
+\begin{multicols*}{3}
+\input{kapitel/00_titel}
+\input{kapitel/01_lockin}
+\input{kapitel/02_kapazitiv}
+\input{kapitel/03_opamps}
+\input{kapitel/04_schall}
+\input{kapitel/05_ultraschall}
+\input{kapitel/06_kraft}
+\input{kapitel/07_verstaerker}
+\input{kapitel/08_temperatur}
+\input{kapitel/09_rechnen}
+\end{multicols*}
+\end{document}

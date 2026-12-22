@@ -1,0 +1,8 @@
+% Kapazitive Last: Lead-Kompensation in der Schleife
+\begin{tikzpicture}[schaltung]
+  \pic at (0,0) {opv}; \draw (0,-1.8) -- (-2,-1.8); \pic at (-2,-1.8) {masse};
+  \draw (-11.4,1.8) node[klemme=left:$V_{in}$]{} to[R=$R_1$] (-1.8,1.8) -- (0,1.8) (-1.8,1.8) -- (-1.8,9.8) to[R=$R_f$] (25.6,9.8) -- (25.6,0);
+  \draw (6.2,0) to[R'=\textcolor{grau}{$R_{out}$}] (15.8,0) to[R'=$R_c$] (25.6,0) -- (33.6,0) node[klemme=right:$V_{out}$]{};
+  \draw (-1.8,5.5) to[Cs=$C_c$] (15.8,5.5) -- (15.8,0) (29.8,0) to[C=$C_L$] (29.8,-6); \pic at (29.8,-6) {masse};
+  \knoten{(-1.8,1.8),(-1.8,5.5),(15.8,0),(25.6,0),(29.8,0)}
+\end{tikzpicture}

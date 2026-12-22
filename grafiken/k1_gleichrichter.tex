@@ -1,0 +1,22 @@
+% Links: verbesserter Peak-Detektor (Feedback immer geschlossen), rechts: Vollweg-Gleichrichter
+\begin{tikzpicture}[schaltung,baseline=(current bounding box.center)]
+  \pic at (0,0) {opv};
+  \draw (0,-1.8) -- (-2.6,-1.8) node[klemme=left:$V_{in}$]{};
+  \draw (0,1.8) -- (-2,1.8) -- (-2,7) -- (7.8,7) to[R=$R_2$] (22,7) -- (31,7) -- (31,1.8);
+  \draw (6.2,0) -- (7.8,0) (7.8,7) to[D=$D_1$] (7.8,0) to[D'=$D_2$] (12.8,0) to[R'=$R_1$] (20.6,0) -- (23.4,0);
+  \draw (20.6,0) to[C=$C_1$] (20.6,-5.5); \pic at (20.6,-5.5) {masse};
+  \pic at (23.4,1.8) {opv}; \draw (23.4,3.6) -- (22,3.6) -- (22,7);
+  \draw (29.6,1.8) -- (32.8,1.8) node[klemme=right:$V_{out}$]{};
+  \knoten{(7.8,0),(7.8,7),(20.6,0),(22,7),(31,1.8)}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[schaltung,baseline=(current bounding box.center)]
+  \pic at (0,0) {opv};
+  \draw (0,-1.8) -- (-2,-1.8); \pic at (-2,-1.8) {masse};
+  \draw (0,1.8) -- (-2,1.8) -- (-2,10); \draw (6.2,0) -- (12.5,0) (8,0) -- (8,4.6) to[D'=$D_1$] (-2,4.6);
+  \draw (-2,10) to[R=$R$] (12.5,10) to[D=$D_2$] (12.5,0);
+  \draw (-4.6,18.2) node[klemme=left:$u_e$]{} -- (-2,18.2) to[R'=$R$] (-2,10) (-2,18.2) to[R=$R$] (12.5,18.2) -- (17.2,18.2);
+  \draw (12.5,10) to[R=$\frac{R}{2}$] (12.5,18.2);
+  \pic at (17.2,16.4) {opv}; \draw (17.2,14.6) -- (15.2,14.6); \pic at (15.2,14.6) {masse};
+  \draw (15.2,18.2) -- (15.2,22.8) to[R=$R$] (25,22.8) -- (25,16.4) (23.4,16.4) -- (27,16.4) node[klemme=right:$u_a$]{};
+  \knoten{(8,0),(-2,4.6),(-2,10),(-2,18.2),(12.5,10),(12.5,18.2),(15.2,18.2),(25,16.4)}
+\end{tikzpicture}

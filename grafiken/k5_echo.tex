@@ -1,0 +1,12 @@
+% Empfangssignal: Kopplung (Blindbereich), Echo mit Huellkurve, Schwelle und Nulldurchgang
+\begin{tikzpicture}[declare function={H(\x)=(\x>4)*(\x<11)*sin(180*(\x-4)/7)^2; K(\x)=(\x<2.6)*0.9*exp(-(\x/1.15)^2);}]
+\begin{axis}[fsplot,font=\scriptsize,width=9.3cm,height=3.3cm,xmin=0,xmax=12,ymin=-1.15,ymax=1.35,xtick=\empty,ytick=\empty,axis lines=middle,grid=none,xlabel={$t$},xlabel style={anchor=north},clip=false]
+  \addplot[blau,line width=0.6pt,domain=0:3,samples=151] {K(x)*sin(720*x)};
+  \addplot[blau,line width=0.6pt,domain=3.9:11.1,samples=361] {H(x)*sin(720*(x-4)*0.99)};
+  \addplot[orange,semithick,domain=4:11,samples=61] {H(x)};
+  \draw[rot,densely dashed] (axis cs:4.9,0.5) -- (axis cs:9.8,0.5) node[right=-1pt] {Schwelle};
+  \fill[rot] (axis cs:6.273,0) circle (1.3pt); \draw[rot,->] (axis cs:6.1,-0.93) node[below=-1pt] {1.\ Nulldurchgang nach Schwelle} -- (axis cs:6.265,-0.08);
+  \node[orange,right] at (axis cs:8.5,0.98) {Hüllkurve (Hilbert)};
+  \node[blau,right,align=left] at (axis cs:1.35,0.82) {Übersprechen,\\Ausschwingen};
+\end{axis}
+\end{tikzpicture}

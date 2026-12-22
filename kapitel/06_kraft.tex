@@ -1,0 +1,92 @@
+% Kapitel 6: Kraft, Druck, schwingende Saite
+\section{Kraft, Druck, schwingende Saite}\label{kap:kraft}
+\subsection{Kraft, Druck, Dehnung}\label{sec:druck}
+\begin{formel}
+$\displaystyle p=\frac FA$\hfill $\displaystyle \sigma=\frac FA=E\,\varepsilon$\hfill $\displaystyle\varepsilon=\frac{\Delta l}{l}$\hfill $F=A\,E\,\varepsilon$\hfill quer: $\varepsilon_q=-\nu\,\varepsilon$
+\end{formel}
+1\,bar $=10^5$\,Pa, 1\,N/mm$^2=$ 1\,MPa. $E$: Stahl 210, Alu 70, Silizium 130--190\,GPa. Metall $\nu\approx0.3$. Dehnung 1000\,µm/m $=0.1$\,\%. \textbf{Absolutdruck} gegen Vakuum, \textbf{Relativdruck} gegen Umgebung, \textbf{Differenzdruck} zwischen zwei Anschlüssen. \textbf{Federkörper:} weich gibt viel Signal, steif ist schnell und überlastfest.
+
+\subsection{DMS und Messbrücke}\label{sec:bruecke}
+\grafik{k6_bruecke}
+\begin{formel}
+$\displaystyle\frac{\Delta R}{R}=k\,\varepsilon$\hfill $\displaystyle k=\underbrace{1+2\nu}_{\text{Geometrie}}+\underbrace{\tfrac{\Delta\rho/\rho}{\varepsilon}}_{\text{Material}}$\hfill Metall 2, Silizium 50--150\\[1pt]
+$\displaystyle\frac{U_d}{U_B}=\frac14\,\frac{\Delta R_1-\Delta R_2+\Delta R_3-\Delta R_4}{R}=\frac k4\,(\varepsilon_1-\varepsilon_2+\varepsilon_3-\varepsilon_4)$
+\end{formel}
+Benachbarte Zweige subtrahieren sich, gegenüberliegende addieren sich. Darum DMS mit \emph{gleichem} Vorzeichen diagonal anordnen. Temperatur wirkt auf alle gleich und fällt bei benachbarten weg.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Brücke & aktive DMS & $U_d/U_B$ & $T$ kompensiert\\ \midrule
+Viertel & $+\varepsilon$ & $k\varepsilon/4$ & \textbf{nein}\\
+Halb (benachbart) & $+\varepsilon,-\varepsilon$ & $k\varepsilon/2$ & ja\\
+Voll (Biegebalken) & $+,-,+,-$ & $k\varepsilon$ & ja\\
+Voll (Zugstab) & 2 längs, 2 quer & $\frac{k\varepsilon}{2}(1+\nu)$ & ja\\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Messkette: Brücke, Verstärker, ADC}\label{sec:kette}
+\begin{formel}
+\stern$\displaystyle U_d=C\,U_B\,\frac{F}{F_N}$\hfill $U_{out}=G\,U_d+U_{Ref}$\\[2pt]
+Auflösung (1 LSB)\enspace $\displaystyle \Delta F=\frac{U_{FS}}{2^n\,G}\cdot\frac{F_N}{C\,U_B}$
+\end{formel}
+\stern$C$ ist der Kennwert in mV/V, $F_N$ die Nennlast, $U_{FS}$ die Spanne des ADC. Speisung mit $\pm5$\,V heisst $U_B=10$\,V.
+Nicht genutzter ADC-Bereich kostet $\log_2\frac{U_{FS}}{U_{Signal}}$ Bit. \textbf{Ratiometrisch:} $U_B$ ist auch die ADC-Referenz und fällt heraus. \textbf{Sechsleiter:} zwei Fühlerleitungen regeln $U_B$ an der Brücke.
+
+\stern\textbf{Kalibration} (kleinste Quadrate, $D$: ADC-Wert): $F=mD+F_0$, $m=\frac{\sum(D_i-\overline D)(F_i-\overline F)}{\sum(D_i-\overline D)^2}$, $F_0=\overline F-m\overline D$.
+\begin{rezept}{\stern Messkette dimensionieren}
+\begin{enumerate}
+\item $U_{d,max}=C\,U_B$. Gleichtakt: Mitte der Brückenspeisung.
+\item Zug \emph{und} Druck: $U_{Ref}$ in die Mitte des ADC-Bereichs, denn der ADC kann nur positive Spannungen.
+\item $G_{max}=\frac{U_{ADC,max}-U_{Ref}}{U_{d,max}}$, daraus $R_G$, z.B.\ $\frac{50\,\mathrm{k\Omega}}{G-1}$ (INA128) oder $\frac{100\,\mathrm{k\Omega}}{G-1}$ (AD623).
+\item $R_G$ auf den nächst\emph{grösseren} Normwert runden: Verstärkung wird kleiner, der ADC übersteuert nicht.
+\item Auflösung und beide Endwerte kontrollieren.
+\end{enumerate}
+\end{rezept}
+\begin{beispiel}{Kraftsensor 2\,mV/V, $\pm200$\,N}
+$U_B=5$\,V, 12-bit-ADC mit 3.3\,V, also $U_{Ref}=1.65$\,V\\
+$U_{d,max}=10$\,mV,\enspace $G_{max}=\frac{1.65\,\mathrm V}{10\,\mathrm{mV}}=165$\\[1pt]
+INA128: $R_G\ge\frac{50\,\mathrm{k\Omega}}{164}=305\,\Omega$, gewählt $330\,\Omega$, $G=152.5$\\[1pt]
+$\Delta F=\frac{3.3\,\mathrm V}{4096\,\cdot\,152.5}\cdot\frac{200\,\mathrm N}{10\,\mathrm{mV}}=0.11$\,N
+\end{beispiel}
+
+
+\subsection{Messprinzipien im Vergleich}\label{sec:prinzipien}
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}
+\toprule
+Prinzip & Signal & statisch & Eigenschaften\\ \midrule
+Metall-DMS & 1--3\,mV/V & ja & genau, sehr kleines Signal\\
+piezoresistiv (Si) & 10--30\,mV/V & ja & klein, günstig, $T$-abhängig\\
+piezoelektrisch & pC/N & \textbf{nein} & sehr schnell, steif\\
+kapazitiv & $\Delta C$ & ja & sparsam, Kabel stört\\
+induktiv (LVDT) & Kopplung & ja & robust, AC-Auswertung\\
+resonant (Saite) & Frequenz & ja & sehr genau, störarm, träge\\
+Kompensation & Spulenstrom & ja & keine Verformung, teuer\\
+\bottomrule
+\end{tabularx}}
+\begin{formel}
+Piezo\enspace $\displaystyle U_a=-\frac{d\,F}{C_g}$\hfill für\enspace $\displaystyle f\gg f_u=\frac{1}{2\pi R_gC_g}$
+\end{formel}
+Ladungsverstärker, $C_g\pa R_g$ von opo nach opn: Sensor- und Kabelkapazität zählen nicht (virtuelle Masse). Nicht statisch, die Ladung fliesst über $R_g$ ab. $d$: Quarz 2.3\,pC/N, PZT einige 100\,pC/N.
+
+\subsection{Schwingende Saite}\label{sec:saite}
+\grafik{k6_saite}
+\begin{formel}
+$\displaystyle f_0=\frac{1}{2L}\sqrt{\frac{\Psi}{\rho A}}=\frac{1}{D\,L}\sqrt{\frac{\Psi}{\pi\rho}}$\hfill $\displaystyle\frac{\Delta f}{f_0}\approx\frac12\frac{\Delta\Psi}{\Psi}$\\[2pt]
+Antreiben $F_L=B\,I\,L$\hfill Messen $u=B\,L\,v$\hfill $f_0^2$ ist linear in $F$
+\end{formel}
+$\Psi$ Spannkraft, $D$ Saitendurchmesser, $L$ Länge, $v$ Geschwindigkeit der Saite. Vorgespannt, damit Zug und Druck messbar sind: Zug am Rahmen entlastet die Saite, $f_0$ sinkt. Typisch $f_0\approx16$\,kHz, $Q\approx2700$: Bandbreite 6\,Hz, Ausschwingen über 50\,ms \siehe{sec:guete}.
+
+\textbf{Anregung:} Antreiben und Messen abwechselnd, denn der Puls würde den Verstärker sättigen. Wirksamster Puls: Dauer $T/2$, Mitte beim Spannungsmaximum ($T/4$ nach dem steigenden Nulldurchgang). Pulse mit falscher Frequenz bremsen nach $\frac{1}{2\abs\delta}$ Perioden ($\delta$: Verstimmung).
+
+\textbf{Ablauf:} Sweep über den ganzen Bereich, bei Resonanz auf Oszillator umschalten (Puls folgt dem Nulldurchgang), dann Amplitude über die Pulsdauer regeln.
+\begin{formel}
+\stern Zähler\enspace $\displaystyle N=\frac{f_{clk}}{f}$\hfill Auflösung über $M$ Perioden\enspace $\displaystyle\Delta f\approx\frac{f^2}{M\,f_{clk}}$\\[2pt]
+\stern Schritte in der Bandbreite\enspace $\displaystyle \frac{B}{\Delta f}=\frac{M\,f_{clk}}{Q\,f_0}$\hfill 1 Periode: $M=1$
+\end{formel}
+\begin{beispiel}{Stahlsaite 15\,mm, $D=0.2$\,mm, $\Psi=40$\,N}
+$f_0=\frac{1}{0.2\ein{mm}\cdot15\ein{mm}}\sqrt{\frac{40\,\mathrm N}{\pi\cdot7800\,\mathrm{kg/m^3}}}=13.5$\,kHz\\
+1\,N mehr:\enspace $\Delta f\approx\frac{13.5\,\mathrm{kHz}}{2}\cdot\frac{1}{40}=168$\,Hz\\
+$f_{clk}=10$\,MHz, $M=100$:\enspace Auflösung 0.18\,Hz, also 1\,mN
+\end{beispiel}

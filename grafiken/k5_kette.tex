@@ -1,0 +1,7 @@
+% Pegelrechnung: Kette vom Sender bis zum ADC
+\begin{tikzpicture}[schaltung,b/.style={draw=black!50,line width=0.5pt,fill=grauhell,rounded corners=0.8mm,minimum width=14.2mm,minimum height=6.2mm,align=center,inner sep=1pt}]
+  \node[b] (a) at (0,0) {Treiber}; \node[b] (s) at (18.3,0) {Sender}; \node[b] (l) at (36.6,0) {Luftweg $x$}; \node[b] (e) at (54.9,0) {Empfänger}; \node[b] (v) at (73.2,0) {Verstärker};
+  \draw[->] (a) -- (s); \draw[->] (s) -- (l); \draw[->] (l) -- (e); \draw[->] (e) -- (v);
+  \foreach \n/\t in {a/{$V_{eff}$},s/{$p_0=20\,\mu\mathrm{Pa}$\\$\cdot10^{\mathrm{SPL}/20}\cdot\frac{V_{eff}}{V_{ref}}$},l/{$\cdot\frac{r_0}{x}$\\Absorption},e/{$\cdot10^{\mathrm{SEN}/20}$\\$\cdot10\,\mathrm{\frac{V}{Pa}}$},v/{$\cdot G$\\$\to$ ADC}}
+    \node[below,align=center,blau] at (\n.south) {\t};
+\end{tikzpicture}

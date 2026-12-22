@@ -1,0 +1,21 @@
+% Links: koplanare Elektroden (Parallel Fingers) mit Shield, rechts: Single Sensor (Naeherung)
+\begin{tikzpicture}[font=\scriptsize,semithick]
+  % Parallel Fingers
+  \fill[gruen!18] (-2.3,-0.42) rectangle (2.3,0); \draw[gruen!60!black,line width=0.3pt] (-2.3,-0.42) rectangle (2.3,0);
+  \node[gruen!50!black] at (0,-0.21) {PCB, $\varepsilon_{R2}$};
+  \foreach \r in {0.42,0.7,1.0} {\draw[blau!75,line width=0.45pt] (-\r-0.25,0.09) .. controls (-\r-0.15,\r*1.05+0.1) and (\r+0.15,\r*1.05+0.1) .. (\r+0.25,0.09);}
+  \foreach \r in {0.42,0.7,1.0} \draw[blau!75,line width=0.45pt,->] (-0.04,{(0.78+6.3*\r)/8}) -- ++(0.12,0);   % Scheitel der Bezierkurve
+  \fill[rot] (-1.75,0) rectangle (-0.55,0.09); \fill[haupt] (0.55,0) rectangle (1.75,0.09);
+  \node[rot,above] at (-1.75,0.05) {Sensor}; \node[haupt,above] at (1.75,0.05) {GND};
+  \fill[blau!55] (-2.3,-0.5) rectangle (2.3,-0.42); \node[blau,left] at (-2.3,-0.46) {Shield};
+  \node at (0,1.1) {Sensorseite, $\varepsilon_{R1}$};
+  % Single Sensor
+  \begin{scope}[shift={(4.65,0)}]
+    \fill[gruen!18] (-0.95,-0.42) rectangle (0.95,0); \draw[gruen!60!black,line width=0.3pt] (-0.95,-0.42) rectangle (0.95,0);
+    \fill[blau!55] (-0.95,-0.5) rectangle (0.95,-0.42); \fill[rot] (-0.75,0) rectangle (0.75,0.09);
+    \draw[haupt,fill=orange!18,rounded corners=1.5mm] (-0.55,0.72) rectangle (0.8,1.12); \node at (0.12,0.92) {Finger};
+    \foreach \x in {-0.35,-0.05,0.25,0.55} \draw[blau!75,line width=0.45pt,->] (\x,0.11) -- (\x,0.7);
+    \draw[line width=0.5pt] (0.8,0.92) -- (1.0,0.92) -- (1.0,0.62); \pic at (1.0,0.62) {masse};
+    \node[below] at (0,-0.52) {Single Sensor};
+  \end{scope}
+\end{tikzpicture}

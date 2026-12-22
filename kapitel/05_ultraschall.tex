@@ -1,0 +1,65 @@
+% Kapitel 5: Ultraschall-Sensorik
+\section{Ultraschall-Sensorik}\label{kap:ultraschall}
+\subsection{Vom Treiber zur Empfangsspannung}\label{sec:pegel}
+\grafik*{k5_kette}
+{\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+\stern Datenblatt & 0\,dB entspricht & gilt bei\\ \midrule
+SPL (Sender) & $20\ein{\mu Pa}$ effektiv & $V_{ref}=10\ein{V_{eff}}$, $r_0=30$\,cm\\
+SEN (Empfänger) & $1\,\mathrm{V/\mu bar}=10\,\mathrm{V/Pa}$ & Last gemäss Datenblatt\\
+\bottomrule
+\end{tabularx}}
+\begin{formel}
+\stern$\displaystyle p(x)=20\ein{\mu Pa}\cdot10^{\frac{SPL}{20}}\cdot\frac{V_{eff}}{10\ein V}\cdot\frac{30\ein{cm}}{x}\cdot10^{-\frac{\alpha\,(x-0.3\,\mathrm m)}{20}}$\\[2pt]
+\stern$\displaystyle V_{rx}=p\cdot10^{\frac{SEN}{20}}\cdot10\,\tfrac{\mathrm V}{\mathrm{Pa}}$\hfill in dBV: $V_{rx}=L(x)-74+SEN$
+\end{formel}
+{\small
+\begin{tabularx}{\linewidth}{@{}l*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\stern SPL [dB] & 60 & 80 & 94 & 100 & 114 & 120\\
+$p$ [Pa] & 0.02 & 0.2 & 1 & 2 & 10 & 20\\ \midrule
+SEN [dB] & $-60$ & $-65$ & $-70$ & $-74$ & $-80$ & $-86$\\
+$S$ [mV/Pa] & 10 & 5.6 & 3.2 & 2 & 1 & 0.5\\
+\bottomrule
+\end{tabularx}}
+\stern\textbf{Toleranzen:} 1\,kHz neben der Resonanz kostet je bis 6\,dB bei Sender und Empfänger, Temperatur bis 10\,dB, Feuchte ca.\ 4\,dB.
+\begin{rezept}{\stern Empfangsspannung aus dem Datenblatt}
+\begin{enumerate}
+\item SPL und SEN \emph{bei der Arbeitsfrequenz} ablesen, nicht das Maximum. Last und Referenzen prüfen.
+\item Ansteuerung als Effektivwert der Grundwelle (Angabe ohne Zusatz gilt als $V_{pp}$):\\ Sinus $V_{eff}=\frac{V_{pp}}{2\sqrt2}$,\enspace Rechteck $\frac4\pi\frac{V_{pp}}{2\sqrt2}=0.45\,V_{pp}$.
+\item Schallweg: direkt $x=r$, Echo $x=2r$ (ideal reflektiert, sonst mal $\sqrt R$).
+\item $p$, dann $V_{rx}$ (effektiv, Spitze mal $\sqrt2$). In Aufgaben gilt $V_{rx}$ oft direkt als Amplitude.
+\item Mal Verstärkung, ADC-Wert $=\frac{V}{V_{FS}}\,2^n$.
+\item Abschwächung $\hat V_{tx}/\hat V_{rx}=$ nötiges $G$, mit $\hat V_{tx}=\sqrt2\,V_{eff}$.
+\end{enumerate}
+\end{rezept}
+\begin{beispiel}{SPL 115\,dB, SEN $-65$\,dB, Echo aus 1.5\,m}
+Rechteck 12\,V$_{pp}$:\enspace $V_{eff}=0.45\cdot12\ein V=5.4$\,V\\
+30\,cm:\enspace $p=11.2\ein{Pa}\cdot\frac{5.4}{10}=6.07$\,Pa\\
+$x=3$\,m:\enspace $6.07\ein{Pa}\cdot\frac{0.3}{3}=0.61$\,Pa, mit 0.2\,dB/m noch 0.57\,Pa\\
+$V_{rx}=0.57\cdot5.62\,\frac{\mathrm{mV}}{\mathrm{Pa}}=3.2$\,mV effektiv, 4.5\,mV Spitze
+\end{beispiel}
+
+\subsection{Laufzeit und Distanz}\label{sec:tof}
+\begin{formel}
+Echo $\displaystyle r=\frac{c\,t}{2}$\hfill direkt $r=c\,t$\hfill blind bis $\displaystyle \frac c2\,(t_{Burst}+t_{aus})$
+\end{formel}
+\grafik{k5_echo}
+40\,kHz in Luft: $\lambda=8.6$\,mm, $T=25\ein{\mu s}$. 1\,ms Echozeit sind 17\,cm Distanz. Ohne Temperaturkorrektur 0.17\,\% Fehler pro K. Im Blindbereich schwingt der Wandler noch aus ($t_{aus}$), typisch 5 bis 15\,\% der maximalen Distanz. Mehrfachechos ausblenden.
+
+\textbf{Nulldurchgang} (der erste nach der Schwelle): einfach, wenig Rauschen, springt aber um ganze Perioden, wenn die Amplitude ändert. \textbf{Kreuzkorrelation:} nutzt alle Abtastwerte, kann auch springen. \textbf{Hüllkurve} mit Hilbert, $\sqrt{y^2+H(y)^2}$: springt nicht, aber flach und verrauscht. \textbf{IQ-Demodulation:} am genauesten, aber aufwändig. Grob mit der Hüllkurve, fein mit $\varphi=\arctan\frac QI$, $t=t_k-\frac{\varphi}{\omega}$ (nacheilend heisst später).
+
+\subsection{Durchfluss mit Laufzeitdifferenz}\label{sec:fluss}
+\grafik{k5_fluss}
+Mit der Strömung $c+v$ (kürzer), gegen sie $c-v$ (länger).
+\begin{formel}
+Spiegel:\enspace $\displaystyle \Delta T=T_{BA}-T_{AB}\approx\frac{2Lv}{c^2}$\hfill $\displaystyle v=\frac{\Delta T\,c^2}{2L}$\\[2pt]
+Schräg:\enspace $\displaystyle v=\frac{d}{2\cos\alpha}\cdot\frac{T_{12}-T_{21}}{T_{12}\,T_{21}}$,\enspace $d=\frac{D}{\sin\alpha}$\hfill $\dot V=\frac{\pi D^2}{4}v$
+\end{formel}
+Die zweite Form enthält $c$ nicht und ist darum unabhängig von Temperatur und Medium. Vorher Totzeit $\frac{2\,dx}{c}$ von beiden Zeiten abziehen. Die erste braucht $c$ des Mediums, für schräge Wandler mit $L=\frac{D}{\tan\alpha}$. $\Delta T$ ist sehr klein (Wasser, 10\,cm, 1\,m/s: 95\,ns).
+
+\subsection{Elektronik und Oszillator}\label{sec:uselektronik}
+\grafik{k5_front}
+\textbf{H-Brücke:} S1+S4 und S2+S3 abwechselnd, am Piezo liegen $\pm HV$, also $V_{pp}=2\,HV$. Nie S1+S2 oder S3+S4 gleichzeitig. \textbf{Empfang:} nur S4 und T/R-Schalter zu, Hochspannungswandler aus. T/R-Schalter und Dioden schützen den rauscharmen Verstärker beim Senden. Last $\ge10$\,k$\Omega$, sonst sinkt die Empfindlichkeit.
+\thema{Selbstschwingender Abstandssensor} Empfänger, Verstärker und Sender bilden mit der Luftstrecke einen Oszillator. Er schwingt, wenn $\frac{V_{rx}}{V_{tx}}\,G\ge1$ und die Phase $n\cdot360\grad$ ist, also $2d=N\lambda$ bei der Piezo-Resonanz. Beim Annähern steigt $f$ und springt dann um $\frac{c}{2d}$ zurück.

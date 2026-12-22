@@ -1,0 +1,11 @@
+% gmC-Tiefpass mit Eingangsteiler k1 und Rueckfuehrteiler k2
+\begin{tikzpicture}[schaltung]
+  \pic at (0,0) {ota=$g_m$};
+  \draw (-15,1.8) node[klemme=left:$V_{in}$]{} to[R=$R_1$] (-6,1.8) -- (0,1.8) (-6,1.8) to[R'=$R_2$] (-6,-6.2); \pic at (-6,-6.2) {masse};
+  \draw (0,-1.8) -- (-2.6,-1.8) -- (-2.6,-10) to[R=$R_A$] (-13,-10); \pic at (-13,-10) {masse};
+  \draw (5.4,0) -- (14.4,0) (11,0) to[C'=$C$] (11,-5.4); \pic at (11,-5.4) {masse};
+  \pic at (14.4,0) {puffer=1}; \draw (18.3,0) -- (24.6,0) node[klemme=right:$V_{out}$]{} (21.4,0) -- (21.4,-10) to[R=$R_B$] (-2.6,-10);
+  \draw[orange,->] (2.7,-6.4) node[right,inner sep=0.8mm,yshift=0.6mm] {$I_B$} -- (2.7,-2.9);
+  \knoten{(-6,1.8),(-2.6,-10),(11,0),(21.4,0)}
+  \node[blau,left] at (-18,-5) {$k_1=\frac{R_2}{R_1+R_2}$}; \node[blau,right] at (24,-6) {$k_2=\frac{R_A}{R_A+R_B}$};
+\end{tikzpicture}

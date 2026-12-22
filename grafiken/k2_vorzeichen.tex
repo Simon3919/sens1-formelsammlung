@@ -1,0 +1,20 @@
+% Drei Grundformen der geschalteten Kapazitaet und ihr Beitrag zu Vout
+\begin{tikzpicture}[schaltung]
+  \newcommand{\vier}[2]{% Phase am Eingang, Phase links nach VA
+    \draw (-10.6,0) node[klemme=left:$V_1$]{} to[S=\ph{#1}] (-3.8,0) to[C=$C$] (3.8,0) to[S=\ph1] (10.6,0) node[klemme=right:opn]{};
+    \draw (-3.8,0) to[S'=\ph{#2}] (-3.8,-6.8) node[klemme=below:$V_A$]{} (3.8,0) to[S=\ph0] (3.8,-6.8) node[klemme=below:$V_A$]{};
+    \knoten{(-3.8,0),(3.8,0)}}
+  \begin{scope}
+    \draw (-6.8,0) node[klemme=left:$V_1$]{} to[S=\ph0] (0,0) to[S=\ph1] (6.8,0) node[klemme=right:opn]{};
+    \draw (0,0) to[C=$C$] (0,-6.8); \pic at (0,-6.8) {masse}; \knoten{(0,0)}
+    \node[font=\scriptsize\bfseries] at (0,7) {gegen GND}; \node[anchor=north] at (0,-11) {$\boldsymbol{-}\frac{C}{C_{int}}(V_1-V_A)$};
+  \end{scope}
+  \begin{scope}[shift={(29,0)}]
+    \vier{0}{1}
+    \node[font=\scriptsize\bfseries] at (0,7) {gegenphasig}; \node[anchor=north] at (0,-11) {$\boldsymbol{+}\frac{C}{C_{int}}(V_1-V_A)$};
+  \end{scope}
+  \begin{scope}[shift={(62.2,0)}]
+    \vier{1}{0}
+    \node[font=\scriptsize\bfseries] at (0,7) {gleichphasig}; \node[anchor=north] at (0,-11) {$\boldsymbol{-}\frac{C}{C_{int}}(V_1-V_A)$};
+  \end{scope}
+\end{tikzpicture}

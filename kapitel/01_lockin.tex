@@ -1,0 +1,75 @@
+% Kapitel 1: AC-Messung, Lock-In
+\section{AC-Messung und Lock-In}\label{kap:lockin}
+\subsection{Spitzenwert und Gleichrichter}\label{sec:gleichrichter}
+\grafik{k1_gleichrichter}
+\textbf{Links Spitzenwert-Detektor:} $V_{in}>V_{out}$: $D_2$ leitet und lädt $C_1$. Sonst schliesst $D_1$ die Schleife, der Opamp sättigt nicht. \textbf{Rechts Vollweg-Gleichrichter:} $u_a=\abs{u_e}$, für $u_e<0$ sperrt $D_2$ und der obere Pfad allein ergibt $-u_e$. Passiv (nur Diode und $C$) fehlen 0.7\,V, dazu kommen $+2$\,mV/K Drift.
+
+Spitzenwert: einfach, aber Störspitzen gehen voll ein. Gleichrichten und mitteln (Sinus: Vollweg $\frac2\pi V_p$, Einweg $\frac1\pi V_p$): weniger Rauschen, keine Phaseninformation.
+
+\subsection{Synchrongleichrichter (Lock-In)}\label{sec:synchron}
+Signal mit bekannter Referenz gleicher Frequenz multiplizieren, dann mitteln. Wirkt wie ein sehr schmales Bandpassfilter um $f_0$ und ist zusätzlich phasenselektiv.
+\[\sin(\omega_0t{+}\varphi)\sin\omega_ct=\tfrac12\cos((\omega_0{-}\omega_c)t{+}\varphi)-\tfrac12\cos((\omega_0{+}\omega_c)t{+}\varphi)\]
+\begin{formel}
+DC nur bei $\omega_0=\omega_c$ (Rechteck auch bei $3\omega_c$, $5\omega_c$, \dots):\\[1pt]
+\stern Rechteck-Referenz $\pm1$:\enspace $V_{DC}=\frac2\pi A_0\cos(\varphi_{sig}-\varphi_{ref})$\\[1pt]
+Sinus-Referenz $A_c$:\enspace $V_{DC}=\frac{A_0A_c}{2}\cos(\varphi_{sig}-\varphi_{ref})$
+\end{formel}
+\grafik*{k1_synchron}
+\stern Schalter offen: Verstärkung $+1$, zu: opp an Masse, $-1$. Der Ausgang springt an der Flanke um $2A_0\abs{\sin\varphi}$ (Slew Rate). Präziser: $+V$ und $-V$ getrennt erzeugen (beide mit Noise Gain 2, also gleicher Phase) und mit einem MUX umschalten.
+\grafik*{k1_zeit}
+\begin{rezept}{\stern Ausgang skizzieren}
+\begin{enumerate}
+\item Referenz $\pm1$ einzeichnen: Wann ist der Schalter zu?
+\item Signal zeichnen, $\varphi>0$ verschiebt nach \textbf{links} um $\frac{\varphi}{360\grad}T$.
+\item Wo die Referenz $-1$ ist, an der Zeitachse spiegeln.
+\item Kontrolle: nach $T/2$ gleiches Muster (bei $2f_0$ invertiert).
+\end{enumerate}
+\end{rezept}
+
+\subsection{Amplitude und Phase mit I und Q}\label{sec:iq}
+\grafik{k1_lockin}
+\begin{formel}
+\stern$I=K A_0\cos\varphi$,\enspace $Q=K A_0\sin\varphi$\hfill $K=\frac{A_c}{2}$ Sinus, $\frac2\pi$ Rechteck\\[2pt]
+$\displaystyle \varphi=\arctan\frac QI\ (I<0{:}\ \pm180\grad),\qquad A_0=\frac1K\sqrt{I^2+Q^2}$
+\end{formel}
+Referenz für $Q$ um $T/4$ \emph{verzögert} statt voreilend: $Q\to-Q$.
+
+\subsection{Mitteln und digitalisieren}\label{sec:mitteln}
+{\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & Tiefpass & Integrator über $N$ Perioden\\ \midrule
+Rippel & bei $2f_0$, je nach $f_g$ & keiner am Ende\\
+Zeit & schwingt ca.\ $1/f_g$ ein & ein Wert pro $T_{int}=N\,T_0$\\
+Aufwand & läuft frei & Reset, Synchronisation\\
+\bottomrule
+\end{tabularx}}
+\begin{formel}
+\stern$\displaystyle V_{int}=-\frac{T_{int}}{R_0C_1}\,\overline V$\hfill $\displaystyle \abs{V_{int}}=\frac2\pi A_0\abs{\cos\varphi}\,\frac{T_{int}}{R_0C_1}$\\[2pt]
+\stern Dual Slope $\displaystyle \overline V=-V_{ref}\frac{t_{ab}}{T_{int}}$\hfill Charge Balancing $\displaystyle \overline V=-V_{ref}\frac nN$
+\end{formel}
+Schalter in der positiven Halbwelle zu ($-1$): $\overline V<0$, also $V_{int}>0$. Nach einem RC-Sensor \siehe{sec:rcsensor}: Referenz in Phase zur Quelle $\overline V=\frac2\pi A_0\cos^2\varphi$, um $90\grad$ versetzt $\approx\frac2\pi A_0\,x$.
+
+\textbf{Dual Slope:} Signal während fixer Zeit $T_{int}$ auf-, dann mit $V_{ref}$ (anderes Vorzeichen) abintegrieren. $R$ und $C$ kürzen sich.
+
+\stern\textbf{Charge Balancing} (Sigma-Delta): $V_{ref}$ in $n$ von $N$ Takten zuschalten, sonst aus. Allgemein $n\,\Delta V_1+(N{-}n)\,\Delta V_0=0$ ($\Delta V$: Sprung am Integrator pro Takt). Referenz zwischen $V_L$ und $V_H$ umgeschaltet: $\frac nN=\frac{V_{in}-V_L}{V_H-V_L}$.
+
+\subsection{Störungen und Selektivität}\label{sec:selektiv}
+Störung neben $f_0$: Nullstellen bei $f_0\pm k/T_{int}$, 3-dB-Breite $0.89/T_{int}$. Länger mitteln heisst schmaler. DC-Offset und gerade Harmonische ergeben 0. Ungerade Harmonische $n$ stören nur bei Rechteck-Referenz: $\frac2\pi\frac{A_n}{n}\cos\varphi_n$.
+
+\subsection{Sensor als RC-Tiefpass auswerten}\label{sec:rcsensor}
+\begin{formel}
+\stern$x=2\pi f_0RC$\hfill $\abs G=\frac{1}{\sqrt{1+x^2}}\approx1-\frac{x^2}{2}$\hfill $\varphi=-\arctan x\approx-x$\\[2pt]
+\stern$\displaystyle C=-\frac{1}{2\pi f_0R}\cdot\frac QI$\hfill
+$\displaystyle\frac{\Delta A}{A}\approx\frac{-x^2}{1+x^2}\frac{\Delta C}{C}$\hfill $\displaystyle\Delta\varphi\approx\frac{-x}{1+x^2}\frac{\Delta C}{C}$
+\end{formel}
+Für $x\ll1$ ist die Phase um $1/x$ empfindlicher als die Amplitude, und $Q$ wächst ab null linear mit $C$. Darum kapazitive Sensoren über $Q$ messen. Nötige Bits: $\log_2(1/\text{relative Auflösung})$.
+\begin{beispiel}{$C$ aus $I$ und $Q$ (Rechteck-Referenz)}
+$f_0=10$\,kHz, $R=100$\,k$\Omega$, $I=590$\,mV, $Q=-190$\,mV\\[1pt]
+$\varphi=\arctan\frac{-190}{590}=-17.9\grad$\hfill $A=\frac\pi2\sqrt{590^2+190^2}\ein{mV}=0.97$\,V\\[1pt]
+$C=\frac{190/590}{2\pi\cdot10\,\mathrm{kHz}\cdot100\,\mathrm{k\Omega}}=51$\,pF\\[1.5pt]
+Ein Inverter im Pfad mit $\GBP=1$\,MHz dreht um weitere $-1.1\grad$: $C$ erscheint 7\,\% zu gross.
+\end{beispiel}
+\begin{achtung}
+\stern Jede Opamp-Stufe dreht die Phase um $\varphi\approx-\frac{f\cdot A_{cl}}{\GBP}$ [rad], mit $A_{cl}$ = Noise Gain (Follower 1, Inverter $\times(-1)$: 2). $I$ merkt davon wenig ($\cos$), $Q$ wird direkt falsch. $\frac{\Delta R}{R}$ wirkt genau wie $\frac{\Delta C}{C}$: $R$ so stabil wählen, wie $C$ aufgelöst werden soll, oder gegen einen Referenzpfad messen.
+\end{achtung}

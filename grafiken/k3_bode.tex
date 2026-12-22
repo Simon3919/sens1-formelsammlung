@@ -1,0 +1,30 @@
+% Bodediagramm: Aol (2 Pole), 1/beta, Closed Loop und Phasenmarge fuer zwei Verstaerkungen
+\begin{tikzpicture}[declare function={
+   A(\f)=80-10*log10(1+(\f/100)^2)-10*log10(1+(\f/3e5)^2);
+   PH(\f)=-atan(\f/100)-atan(\f/3e5);}]
+\begin{axis}[fsplot,font=\scriptsize,name=m,width=9.0cm,height=4.15cm,xmode=log,xmin=8,xmax=8e6,ymin=-22,ymax=92,ytick={0,20,40,60,80},ylabel={dB},ylabel style={yshift=-3pt},xticklabels={},
+   xtick={1e1,1e2,1e3,1e4,1e5,1e6},minor x tick num=0,clip=true]
+  \addplot[haupt,domain=8:8e6,samples=120] {A(x)};
+  \addplot[orange,densely dashed,domain=8:8e6,samples=2] {20};
+  \addplot[rot,densely dashed,domain=8:8e6,samples=2] {0};
+  \addplot[blau,domain=8:8e6,samples=160] {20-10*log10((1-(x/3e5)*(x/1e5))^2+(x/1e5)^2)};
+  \draw[grau,densely dotted] (axis cs:95300,20) -- (axis cs:95300,-22) (axis cs:508000,0) -- (axis cs:508000,-22);
+  \draw[mass] (axis cs:30,21) -- node[wort,right,text=black,yshift=-3pt] {$LG=\Aol\beta$} (axis cs:30,78.5);
+  \node[wort,above right,text=haupt] at (axis cs:1600,58) {$\Aol$ ($-20\,$dB/Dek)};
+  \node[font=\scriptsize,haupt,right] at (axis cs:1.25e6,-10) {$-40$};
+  \node[wort,text=orange,below right] at (axis cs:500,18.4) {$\frac1\beta=10$}; \node[wort,text=rot,above right] at (axis cs:9.6,0.8) {$\frac1\beta=1$ (Buffer)};
+  \node[wort,text=blau,below left] at (axis cs:7.0e4,17.5) {$A_{cl}$};
+  \fill[orange] (axis cs:95300,20) circle (1.1pt); \fill[rot] (axis cs:508000,0) circle (1.1pt);
+\end{axis}
+\begin{axis}[fsplot,font=\scriptsize,at={(m.south west)},anchor=north west,yshift=-1.5mm,width=9.0cm,height=3.05cm,xmode=log,xmin=8,xmax=8e6,ymin=-192,ymax=24,ytick={0,-90,-180},
+   yticklabels={$0\grad$,$-90\grad$,$-180\grad$},xtick={1e1,1e2,1e3,1e4,1e5,1e6},xlabel={$f$ [Hz]},xlabel style={at={(ticklabel* cs:1.0)},anchor=north east,yshift=0.8pt,xshift=5pt},clip=true]
+  \addplot[haupt,domain=8:8e6,samples=120] {PH(x)};
+  \addplot[grau,densely dashed,domain=8:8e6,samples=2] {-180};
+  \draw[grau,densely dotted] (axis cs:95300,24) -- (axis cs:95300,-107) (axis cs:508000,24) -- (axis cs:508000,-149);
+  \draw[orange,<->,semithick,>={Stealth[length=1.1mm,width=0.9mm]}] (axis cs:95300,-180) -- node[wort,left] {$PM=72\grad$} (axis cs:95300,-108);
+  \draw[rot,<->,semithick,>={Stealth[length=1.1mm,width=0.9mm]}] (axis cs:508000,-180) -- (axis cs:508000,-150); \node[wort,text=rot,right] at (axis cs:5.6e5,-118) {$PM=31\grad$};
+  \node[wort,text=haupt] at (axis cs:1.1e4,-52) {$\varphi(LG)$ für reelles $\beta$};
+  \node[wort,below left] at (axis cs:105,-54) {$f_{p1}$}; \node[wort,above] at (axis cs:2.9e5,-121) {$f_{p2}$};
+  \fill[haupt] (axis cs:100,-45) circle (1pt) (axis cs:3e5,-135) circle (1pt);
+\end{axis}
+\end{tikzpicture}

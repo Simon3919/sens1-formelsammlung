@@ -1,0 +1,21 @@
+% PTAT-Stromquelle; LM334 als PTAT-Quelle, temperaturunabhaengige Strom- und Spannungsquelle
+\begin{tikzpicture}[schaltung]
+  % PTAT-Kern
+  \begin{scope}
+    \pic[xscale=-1] at (3,0) {npn}; \pic at (9,0) {npn}; \pic[xscale=-1] at (3,10.6) {pnp}; \pic at (9,10.6) {pnp};
+    \draw (0.8,3.4) -- (0.8,7.2) (11.2,3.4) -- (11.2,7.2) (5,10.6) -- (7,10.6) (5,0) -- (7,0) (0.8,14) -- (11.2,14) (6,14) -- (6,15.6) node[klemme=above:$V_+$]{};
+    \draw (5.4,10.6) -- (5.4,6.2) -- (0.8,6.2) (6.6,0) -- (6.6,4.4) -- (11.2,4.4);
+    \draw (0.8,-3.4) to[R'=$R$] (0.8,-11.4) -- (11.2,-11.4) -- (11.2,-3.4); \draw[->] (6,-11.4) -- (6,-15) node[right,inner sep=0.8mm] {$I$};
+    \knoten{(5.4,10.6),(0.8,6.2),(6.6,0),(11.2,4.4),(6,14),(6,-11.4)}
+    \draw[orange,->] (2.6,-4.2) -- node[right,inner sep=0.8mm] {$\Delta V_{BE}$} (2.6,-10.6);
+    \node[blau,left,inner sep=0.6mm] at (0.4,0) {$N{\times}$}; \node[blau,right,inner sep=0.6mm] at (11.6,0) {$1{\times}$};
+  \end{scope}
+  \foreach \x in {25,45,69} {\draw[fill=grauhell] (\x-4,5) rectangle (\x+4,10.4); \node[font=\tiny] at (\x,7.7) {LM334}; \draw (\x,10.4) -- (\x,12.6) node[klemme=above:$V_+$]{};}
+  % a: PTAT
+  \draw (29,7.7) -- (32,7.7) to[R=$R_{SET}$] (32,-0.6) -- (25,-0.6) (25,5) -- (25,-0.6); \draw[->] (25,-0.6) -- (25,-5) node[right,inner sep=0.8mm] {$I_{SET}$}; \knoten{(25,-0.6)}
+  \draw[orange,->] (30.2,6.2) -- node[left,inner sep=0.6mm] {$V_R$} (30.2,0.4);
+  % b: Strom ohne Temperaturgang
+  \draw (49,7.7) -- (57,7.7) (51,7.7) to[R'=$R_1$] (51,-0.6) -- (45,-0.6) (45,5) -- (45,-0.6) to[D'=$D$] (45,-8.6) -- (57,-8.6) (57,7.7) to[R=$R_2$] (57,-8.6); \draw[->] (45,-8.6) -- (45,-12.6) node[right,inner sep=0.8mm] {$I_{SET}$}; \knoten{(51,7.7),(45,-0.6),(45,-8.6)}
+  % c: Spannung ohne Temperaturgang
+  \draw (73,7.7) -- (75,7.7) to[R=$R_2$] (75,-0.6) -- (69,-0.6) (69,5) -- (69,-0.6) to[R'=$R_1$] (69,-8.6) to[D'=$D$] (69,-14); \pic at (69,-14) {masse}; \draw (75,-0.6) -- (78,-0.6) node[klemme=right:$V_{ref}$]{}; \knoten{(69,-0.6),(75,-0.6)}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Filter 2. Ordnung: gedaempfter und idealer Integrator in einer Schleife
+\begin{tikzpicture}[schaltung]
+  \node[block] (a) at (3,0) {$A$}; \pic at (12,0) {summe}; \node[block,minimum width=13mm,minimum height=8mm] (i) at (26,0) {$\displaystyle\frac{\omega_1}{s+\omega_q}$}; \node[block,minimum width=11mm,minimum height=8mm] (j) at (49,0) {$\displaystyle\frac{\omega_2}{s}$};
+  \draw[->] (-6,0) node[klemme=left:$V_{in}$]{} -- (a); \draw[->] (a) -- (10.5,0); \draw[->] (13.5,0) -- (i); \draw[->] (i) -- (j); \draw (j) -- (64,0) node[klemme=right:Tiefpass]{};
+  \draw[->] (59,0) -- (59,-7) -- (12,-7) -- (12,-1.5); \node[right,inner sep=0.5mm] at (12.2,-2.6) {$-$};
+  \draw (37.6,0) -- (37.6,6) -- (64,6) node[klemme=right:Bandpass]{}; \knoten{(37.6,0),(59,0)}
+  \node[grau,font=\tiny,below,inner sep=0.7mm] at (35.5,-7) {genau einer der Integratoren invertiert, sonst schwingt die Schleife};
+\end{tikzpicture}

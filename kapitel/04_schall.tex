@@ -1,0 +1,50 @@
+% Kapitel 4: Schall, Piezo
+\section{Schall und Piezo}\label{kap:schall}
+\subsection{Schall}\label{sec:schall}
+\begin{formel}
+Luft:\enspace $c=344\,\frac{\mathrm m}{\mathrm s}+0.6\,\frac{\mathrm m}{\mathrm{s\,K}}\,(T-20\degC)$\hfill $\lambda=c/f$\\[2pt]
+Fluid $c=\sqrt{K/\rho}$\hfill Stab $c=\sqrt{E/\rho}$\\[2pt]
+\stern Pegel\enspace $\displaystyle L=20\log\frac{p}{20\ein{\mu Pa}}$\hfill Punktquelle\enspace $\displaystyle p\sim\frac1r,\ \ I\sim\frac{1}{r^2}$
+\end{formel}
+\stern$p$ ist der Effektivwert. Doppelte Distanz: halber Druck, $-6$\,dB. Dazu Absorption: Faktor $10^{-\alpha x/20}$, $\alpha\sim f^2$ (Luft: 10\,kHz 0.01, 40\,kHz 0.2 und feucht bis 1.3, 1\,MHz 100\,dB/m). Tiefe Frequenz: grosse Reichweite, grobe Auflösung.
+\begin{formel}
+$Z=\rho c$\hfill Reflexion\enspace $\displaystyle R=\Big(\frac{Z_2-Z_1}{Z_2+Z_1}\Big)^2$\hfill $T=1-R$
+\end{formel}
+$Z$ ist die akustische Impedanz, $T$ der durchgelassene Teil. $R$ und $T$ gelten für die Leistung, für den Druck $\sqrt R$. Mehrere Grenzflächen: Faktoren multiplizieren. Luft gegen Festkörper reflektiert fast alles, darum Gel oder Anpassungsschicht.
+
+{\small $Z$ in $10^6$\,kg/(m$^2$s), in Klammern $c$ in m/s: Luft 0.00043 (344), Wasser 1.45 (1450), Gewebe 1.7 (1540), Alu 17 (6320), Stahl 46 (5900).\par}
+\begin{formel}
+Doppler\enspace $\displaystyle f_E=f_S\,\frac{c-v_E}{c-v_S}$\hfill falls $v_E=0$:\enspace $\displaystyle v_S=c\Big(1-\frac{f_S}{f_E}\Big)$
+\end{formel}
+$v_E$, $v_S$ positiv \emph{in Richtung der Schallwelle}. Kontrolle: Annähern gibt höhere Frequenz. Echo an bewegtem Objekt: zweimal anwenden, $\Delta f\approx\frac{2v}{c}f_S$.
+
+\subsection{Piezo-Wandler}\label{sec:piezo}
+Direkter Effekt (Sensor): $Q=d\,F$, $U=\frac{dF}{C}$. Inverser Effekt (Aktor): Spannung verformt. Dickenschwinger: Dicke $=\lambda/2$.
+\grafik*{k4_piezo}
+\begin{formel}
+\stern Serie\enspace $\displaystyle f_s=\frac{1}{2\pi\sqrt{L_sC_s}}$\hfill Parallel\enspace $\displaystyle f_p=\frac{1}{2\pi\sqrt{L_s\frac{C_dC_s}{C_d+C_s}}}$\hfill $f_p>f_s$
+\end{formel}
+\stern\textbf{Senden bei $f_s$:} $\abs Z$ minimal, Schalldruck maximal. \textbf{Empfangen bei $f_p$:} $\abs Z$ und Empfindlichkeit maximal. Darum Paare mit $f_{s,Sender}=f_{p,Empf.}$, sonst eine Frequenz dazwischen. $f_s$ driftet mit $-300$ bis $-400$\,ppm/K.
+\begin{rezept}{\stern Ersatzschaltung aus dem Datenblatt}
+\begin{enumerate}
+\item $f_s$, $f_p$, $\abs{Z_s}=\abs{Z(f_s)}$ und $C$ bei 1\,kHz ablesen, $C_d\approx C_{1kHz}$ (genau: mal $f_s^2/f_p^2$).
+\item $\displaystyle C_s=C_d\Big(\frac{f_p^2}{f_s^2}-1\Big)$,\quad $\displaystyle L_s=\frac{1}{4\pi^2f_s^2C_s}$
+\item $\displaystyle R_s=\frac{\abs{Z_s}}{\sqrt{1-(2\pi f_sC_d\abs{Z_s})^2}}$, grob $R_s\approx\abs{Z_s}$
+\item $\displaystyle Q_s=\frac{1}{R_s}\sqrt{\frac{L_s}{C_s}}$,\quad $Q_p=Q_s\frac{f_p}{f_s}$. Kontrolle: $C_s\ll C_d$.
+\end{enumerate}
+$\frac{f_p^2}{f_s^2}-1$ ist klein: mit allen Stellen rechnen.
+\end{rezept}
+\begin{beispiel}{$f_s=40.0$, $f_p=41.7$\,kHz, $\abs{Z_s}=400\,\Omega$, 2.1\,nF}
+$C_s=2.1\ein{nF}\,(1.0425^2-1)=182$\,pF\hfill $L_s=86.8$\,mH\\[1pt]
+$R_s=\frac{400\,\Omega}{\sqrt{1-0.211^2}}=409\,\Omega$\hfill $Q_s=\frac{1}{409\,\Omega}\sqrt{\frac{86.8\,\mathrm{mH}}{182\,\mathrm{pF}}}=53$
+\end{beispiel}
+\stern$Z=\frac{1}{sC_d}\pa\big(R_s+sL_s+\frac{1}{sC_s}\big)$. Weit weg von den Resonanzen ein Kondensator: tief $C_d+C_s$, hoch $C_d$. Zwischen $f_s$ und $f_p$ induktiv.
+
+\subsection{Güte messen}\label{sec:guete}
+\grafik*{k4_guete}
+\begin{formel}
+\stern$\displaystyle Q=\frac{f_0}{B}=\frac{\omega_0\,t_1}{2}=\frac{\pi f_0\,\Delta t}{\ln(V_a/V_b)}$\hfill Hüllkurve $e^{-\frac{\omega_0t}{2Q}}$
+\end{formel}
+$B=f_2-f_1$ bei $-3$\,dB, $t_1$ bis 37\,\%. Von 100 auf 37\,\% vergehen $Q/\pi$ Perioden, auf 1\,\% etwa $1.5\,Q$. Hohe Güte: grosses Signal, aber schmalbandig, langsames Ein- und Ausschwingen. \stern Aus $\abs Z$ in Serienresonanz: Grenzen bei $\sqrt2\,\abs{Z_s}$.
+
+\textbf{Buzzer:} External Drive bekommt die Frequenz von aussen, Self Drive koppelt über eine dritte Elektrode zurück und schwingt mit DC selbst auf Resonanz. Geschlossene Bauform: wasserdicht, aber ca.\ 20-mal weniger Signal.

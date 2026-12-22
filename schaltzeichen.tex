@@ -1,0 +1,109 @@
+% ============================================================================
+%  Schaltzeichen: alle Symbole der Schaltungen auf einem Millimeterraster
+% ----------------------------------------------------------------------------
+%  Bild         \begin{tikzpicture}[schaltung] ... \end{tikzpicture}   Einheit 1 = 1 mm
+%  Zweipole     \draw (0,0) to[R=$R_1$] (9,0);     Beschriftung links vom Weg,
+%               \draw (0,0) to[R'=$R_1$] (9,0);    mit Strich rechts vom Weg
+%                 R Widerstand, Rt temperaturabhängig, L Spule, C Kapazität, Cv veränderliche Kapazität,
+%                 Cs wie C, aber waagrecht und platzsparend beschriftet (rechts oben)
+%                 D Diode (leitet in Wegrichtung), PD Photodiode, S Schalter,
+%                 I Stromquelle: Kreis mit Pfeil in Wegrichtung;  Ig dasselbe gesteuert, als gedrehtes Quadrat
+%                 V Spannungsquelle: Kreis mit + und -, Plus am Ende des Wegs;  Vg gesteuert
+%               Weg mindestens 8 mm bei R, L, Ig und Vg, 7 mm bei I und V, 6 mm bei D und S,
+%               5 mm bei C. So bleiben auf beiden Seiten sichtbare Anschlüsse.
+%  Bausteine    \pic (o) at (0,0) {opv};      Opamp: (o-n) oben, (o-p) unten, (o-o) Ausgang rechts;
+%                                            Eingänge bei y = +-1.8, Spitze bei x = 6.2;  {dreieck} ohne Vorzeichen
+%               \pic (o) at (0,0) {opv+};     dasselbe mit dem Pluseingang oben
+%               \pic (t) at (0,0) {npn};      Basis (t-b), Kollektor (t-c), Emitter (t-e)
+%               \pic (t) at (0,0) {pnp};      Spiegeln mit \pic[xscale=-1]
+%               \pic (g) at (0,0) {ota=$g_m$};  \pic (b) at (0,0) {puffer=1};
+%               \pic at (0,0) {masse};  {speisung};  {mischer} (Radius 1.9);  {summe} (Radius 1.5)
+%  Masse        \draw (o-p) -- ++(-2,0) coordinate (m); \pic at (m) {masse};
+%               2 mm vor dem Opamp, sonst berührt das Symbol (2.8 mm breit) das Dreieck
+%  Knoten       \knoten{(0,0),(9,0)}          Punkt nur, wo sich mindestens drei Leitungen treffen
+%  Anschluss    \draw (0,0) node[klemme=left:$V_{in}$] {} -- (4,0);
+% ============================================================================
+\tikzset{
+  schaltung/.style={x=1mm,y=1mm,font=\scriptsize,line width=0.5pt,line cap=butt,line join=miter,
+     >={Stealth[length=1.3mm,width=1mm]},every label/.append style={font=\scriptsize}},
+  zeichen/.style={line width=0.5pt,solid,-},                 % Strich der Symbole
+  pfeilklein/.tip={Stealth[length=1.05mm,width=0.8mm]},
+  % ---- Zweipol auf dem Weg: Symbol, Beschriftung, Seite, Abstand der Beschriftung
+  zweipol/.style n args={4}{to path={-- (\tikztotarget)
+     pic[pos=0.5,sloped,allow upside down] {#1}
+     node[pos=0.5,auto=#3,inner sep=0pt,outer sep=#4] {#2} \tikztonodes}},
+  R/.style={zweipol={widerstand}{#1}{left}{1.6mm}},   R'/.style={zweipol={widerstand}{#1}{right}{1.6mm}},
+  Rt/.style={zweipol={widerstandt}{#1}{left}{2.4mm}}, Rt'/.style={zweipol={widerstandt}{#1}{right}{2.4mm}},
+  L/.style={zweipol={spule}{#1}{left}{1.4mm}},        L'/.style={zweipol={spule}{#1}{right}{1.0mm}},
+  C/.style={zweipol={kapazitaet}{#1}{left}{2.5mm}},   C'/.style={zweipol={kapazitaet}{#1}{right}{2.5mm}},
+  Cs/.style={to path={-- (\tikztotarget) pic[pos=0.5,sloped,allow upside down] {kapazitaet}
+     node[pos=0.5,anchor=south west,inner sep=0pt,xshift=1.2mm,yshift=0.6mm] {#1} \tikztonodes}},
+  Cv/.style={zweipol={kapvar}{#1}{left}{2.7mm}},      Cv'/.style={zweipol={kapvar}{#1}{right}{2.7mm}},
+  D/.style={zweipol={diode}{#1}{left}{1.7mm}},        D'/.style={zweipol={diode}{#1}{right}{1.7mm}},
+  PD/.style={zweipol={photodiode}{#1}{left}{3.8mm}},  PD'/.style={zweipol={photodiode}{#1}{right}{1.9mm}},
+  S/.style={zweipol={schalter}{#1}{left}{2.0mm}},     S'/.style={zweipol={schalter}{#1}{right}{0.9mm}},
+  I/.style={zweipol={stromquelle}{#1}{left}{2.8mm}},  I'/.style={zweipol={stromquelle}{#1}{right}{2.8mm}},
+  V/.style={zweipol={spannungsquelle}{#1}{left}{2.8mm}}, V'/.style={zweipol={spannungsquelle}{#1}{right}{2.8mm}},
+  Ig/.style={zweipol={stromquelleg}{#1}{left}{3.1mm}},   Ig'/.style={zweipol={stromquelleg}{#1}{right}{3.1mm}},
+  Vg/.style={zweipol={spannungsquelleg}{#1}{left}{3.1mm}}, Vg'/.style={zweipol={spannungsquelleg}{#1}{right}{3.1mm}},
+  R/.default={},R'/.default={},Rt/.default={},Rt'/.default={},L/.default={},L'/.default={},C/.default={},C'/.default={},Cv/.default={},Cv'/.default={},
+  D/.default={},D'/.default={},PD/.default={},PD'/.default={},S/.default={},S'/.default={},I/.default={},I'/.default={},
+  V/.default={},V'/.default={},Ig/.default={},Ig'/.default={},Vg/.default={},Vg'/.default={},
+  % ---- Symbole der Zweipole
+  pics/widerstand/.style={code={\draw[zeichen,fill=white] (-2.4mm,-0.95mm) rectangle (2.4mm,0.95mm);}},
+  pics/widerstandt/.style={code={\draw[zeichen,fill=white] (-2.4mm,-0.95mm) rectangle (2.4mm,0.95mm);
+     \draw[zeichen,shift only] (-2.7mm,-1.8mm) -- (-1.7mm,-1.8mm) -- (1.8mm,1.8mm);}},
+  pics/spule/.style={code={\fill[white] (-2.4mm,-0.4mm) rectangle (2.4mm,0.4mm);
+     \draw[zeichen] (-2.4mm,0) arc[start angle=180,end angle=0,radius=0.6mm] arc[start angle=180,end angle=0,radius=0.6mm]
+       arc[start angle=180,end angle=0,radius=0.6mm] arc[start angle=180,end angle=0,radius=0.6mm];}},
+  pics/kapazitaet/.style={code={\fill[white] (-0.55mm,-0.4mm) rectangle (0.55mm,0.4mm);
+     \draw[zeichen] (-0.55mm,-1.9mm) -- (-0.55mm,1.9mm) (0.55mm,-1.9mm) -- (0.55mm,1.9mm);}},
+  pics/kapvar/.style={code={\fill[white] (-0.55mm,-0.4mm) rectangle (0.55mm,0.4mm);
+     \draw[zeichen] (-0.55mm,-1.9mm) -- (-0.55mm,1.9mm) (0.55mm,-1.9mm) -- (0.55mm,1.9mm);
+     \draw[zeichen,shift only,-pfeilklein] (-1.9mm,-1.8mm) -- (2.0mm,1.9mm);}},
+  pics/diode/.style={code={\draw[zeichen,fill=white] (-1.1mm,-1.2mm) -- (-1.1mm,1.2mm) -- (1.1mm,0) -- cycle;
+     \draw[zeichen] (1.1mm,-1.2mm) -- (1.1mm,1.2mm);}},
+  pics/photodiode/.style={code={\draw[zeichen,fill=white] (-1.1mm,-1.2mm) -- (-1.1mm,1.2mm) -- (1.1mm,0) -- cycle;
+     \draw[zeichen] (1.1mm,-1.2mm) -- (1.1mm,1.2mm);
+     \draw[zeichen,-pfeilklein] (1.5mm,3.6mm) -- (0.4mm,1.9mm);
+     \draw[zeichen,-pfeilklein] (0.1mm,3.6mm) -- (-1.0mm,1.9mm);}},
+  pics/schalter/.style={code={\fill[white] (-1.5mm,-0.4mm) rectangle (1.5mm,0.4mm);
+     \draw[zeichen,line cap=round] (-1.5mm,0) -- (1.25mm,1.25mm);}},
+  pics/stromquelle/.style={code={\draw[zeichen,fill=white] (0,0) circle[radius=2.1mm];
+     \draw[zeichen,-pfeilklein] (-1.35mm,0) -- (1.45mm,0);}},
+  pics/stromquelleg/.style={code={\draw[zeichen,fill=white] (-2.6mm,0) -- (0,2.6mm) -- (2.6mm,0) -- (0,-2.6mm) -- cycle;
+     \draw[zeichen,-pfeilklein] (-1.45mm,0) -- (1.55mm,0);}},
+  pics/spannungsquelle/.style={code={\draw[zeichen,fill=white] (0,0) circle[radius=2.1mm]; \polung{1.05mm}}},
+  pics/spannungsquelleg/.style={code={\draw[zeichen,fill=white] (-2.6mm,0) -- (0,2.6mm) -- (2.6mm,0) -- (0,-2.6mm) -- cycle; \polung{1.1mm}}},
+  % ---- Bausteine
+  pics/dreieck/.style={code={\draw[zeichen,fill=white] (0,-3.4mm) -- (0,3.4mm) -- (6.2mm,0) -- cycle;
+     \coordinate (-n) at (0,1.8mm); \coordinate (-p) at (0,-1.8mm); \coordinate (-o) at (6.2mm,0);}},
+  pics/opv/.style={code={\draw[zeichen,fill=white] (0,-3.4mm) -- (0,3.4mm) -- (6.2mm,0) -- cycle;
+     \draw[zeichen] (0.7mm,1.8mm) -- (1.7mm,1.8mm) (0.7mm,-1.8mm) -- (1.7mm,-1.8mm) (1.2mm,-2.3mm) -- (1.2mm,-1.3mm);
+     \coordinate (-n) at (0,1.8mm); \coordinate (-p) at (0,-1.8mm); \coordinate (-o) at (6.2mm,0);}},
+  pics/opv+/.style={code={\draw[zeichen,fill=white] (0,-3.4mm) -- (0,3.4mm) -- (6.2mm,0) -- cycle;
+     \draw[zeichen] (0.7mm,-1.8mm) -- (1.7mm,-1.8mm) (0.7mm,1.8mm) -- (1.7mm,1.8mm) (1.2mm,2.3mm) -- (1.2mm,1.3mm);
+     \coordinate (-n) at (0,-1.8mm); \coordinate (-p) at (0,1.8mm); \coordinate (-o) at (6.2mm,0);}},
+  pics/npn/.style={code={\draw[zeichen] (-2mm,0) -- (0,0) (0,0.8mm) -- (2.2mm,2.0mm) -- (2.2mm,3.4mm) (0,-0.8mm) -- (2.2mm,-2.0mm) -- (2.2mm,-3.4mm);
+     \draw[line width=0.8pt] (0,-1.9mm) -- (0,1.9mm); \draw[zeichen,-pfeilklein] (0,-0.8mm) -- (1.9mm,-1.836mm);
+     \coordinate (-b) at (-2mm,0); \coordinate (-c) at (2.2mm,3.4mm); \coordinate (-e) at (2.2mm,-3.4mm);}},
+  pics/pnp/.style={code={\draw[zeichen] (-2mm,0) -- (0,0) (0,0.8mm) -- (2.2mm,2.0mm) -- (2.2mm,3.4mm) (0,-0.8mm) -- (2.2mm,-2.0mm) -- (2.2mm,-3.4mm);
+     \draw[line width=0.8pt] (0,-1.9mm) -- (0,1.9mm); \draw[zeichen,-pfeilklein] (2.2mm,2.0mm) -- (0.35mm,0.99mm);
+     \coordinate (-b) at (-2mm,0); \coordinate (-c) at (2.2mm,-3.4mm); \coordinate (-e) at (2.2mm,3.4mm);}},
+  pics/ota/.style={code={\draw[zeichen,fill=white] (0,3.4mm) -- (5.4mm,2.0mm) -- (5.4mm,-2.0mm) -- (0,-3.4mm) -- cycle;
+     \draw[zeichen] (0.6mm,-1.8mm) -- (1.6mm,-1.8mm) (0.6mm,1.8mm) -- (1.6mm,1.8mm) (1.1mm,2.3mm) -- (1.1mm,1.3mm);
+     \node[font=\scriptsize,inner sep=0pt] at (3.2mm,0) {#1};
+     \coordinate (-p) at (0,1.8mm); \coordinate (-n) at (0,-1.8mm); \coordinate (-o) at (5.4mm,0); \coordinate (-b) at (2.7mm,-2.7mm);}},
+  pics/puffer/.style={code={\draw[zeichen,fill=white] (0,-2.1mm) -- (0,2.1mm) -- (3.9mm,0) -- cycle;
+     \node[font=\tiny,inner sep=0pt] at (1.25mm,0) {#1}; \coordinate (-i) at (0,0); \coordinate (-o) at (3.9mm,0);}},
+  pics/mischer/.style={code={\draw[zeichen,fill=white] (0,0) circle[radius=1.9mm];
+     \draw[zeichen] (-1.05mm,-1.05mm) -- (1.05mm,1.05mm) (-1.05mm,1.05mm) -- (1.05mm,-1.05mm);}},
+  pics/summe/.style={code={\draw[zeichen,fill=white] (0,0) circle[radius=1.5mm];}},
+  pics/masse/.style={code={\draw[zeichen] (0,0) -- (0,-0.9mm) (-1.4mm,-0.9mm) -- (1.4mm,-0.9mm) (-0.85mm,-1.4mm) -- (0.85mm,-1.4mm) (-0.35mm,-1.9mm) -- (0.35mm,-1.9mm);}},
+  pics/speisung/.style={code={\draw[zeichen] (-1.8mm,0) -- (1.8mm,0);}},
+  klemme/.style={circle,draw,fill=white,solid,line width=0.5pt,inner sep=0pt,minimum size=1.1mm,label={[inner sep=0.5mm,label distance=0pt]#1}},
+}
+\newcommand{\knoten}[2][]{\foreach \stelle in {#2} \fill[#1] \stelle circle[radius=0.36mm];}
+\newcommand{\polung}[1]{\draw[zeichen,shift={(#1,0)},shift only] (-0.5mm,0) -- (0.5mm,0) (0,-0.5mm) -- (0,0.5mm);   % Plus und Minus einer
+  \draw[zeichen,shift={(-#1,0)},shift only] (-0.5mm,0) -- (0.5mm,0);}                                           % Quelle, bleiben aufrecht
+\newcommand{\ph}[1]{\textcolor{blau}{PH#1}}       % Schaltphase am Schalter

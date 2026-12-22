@@ -1,0 +1,105 @@
+% Kapitel 8: Temperatursensoren
+\section{Temperatur}\label{kap:temperatur}
+\subsection{Sensorwahl}\label{sec:tempwahl}
+{\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.93\hsize}X>{\hsize=0.95\hsize}X>{\hsize=0.92\hsize}X>{\hsize=1.2\hsize}X@{}}
+\toprule
+\stern & NTC & Pt100/1000 & Diode, BJT & Thermoelement\\ \midrule
+Bereich [$^\circ$C] & $-55\dots150$ & $-200\dots850$ & $-55\dots150$ & $-250\dots1800$\\
+Signal & ca.\ $-4$\,\%/K & $+0.385$\,\%/K & $-2$\,mV/K & 6--76\,$\mu$V/K\\
+Kennlinie & exponentiell & fast linear & fast linear & fast linear\\
+Genauigkeit & 0.05--1.5\,K & 0.1--1\,K & $\pm10$\,K roh & 0.5--5\,K\\
+Speisung & $U$ oder $I$ & $I$ konstant & $I<10$\,mA & keine\\
+Vorteil & günstig, empfindlich & genau, stabil & im IC, günstig & robust, schnell, sehr heiss\\
+Nachteil & nichtlinear & teuer, langsam & Abgleich nötig & kleines Signal, braucht CJC\\
+\textbf{Wahl für} & einfach, günstig & Präzision & Print, Chip & weit über 100$\degC$\\
+\bottomrule
+\end{tabularx}}
+Ansprechen wie RC-Glied: $t_{50\,\%}=0.69\,\tau$, $t_{90\,\%}=2.3\,\tau$. Dünner ist schneller, Wasser viel schneller als Luft.
+
+\subsection{Widerstandssensoren}\label{sec:rtd}
+\grafik{k8_kennlinien}
+\begin{formel}
+Platin\enspace $R=R_0(1+a\vartheta+b\vartheta^2)$\hfill grob $R_0(1+0.00385\,\vartheta)$\\[1pt]
+{\small $a=3.9083\cdot10^{-3}$,\enspace $b=-5.775\cdot10^{-7}$,\enspace $\vartheta\ge0$ in $^\circ$C, $R_0$ bei $0\degC$}\\[1pt]
+$\displaystyle\vartheta=\frac{-a+\sqrt{a^2-4b\,(1-R/R_0)}}{2b}$\hfill Pt100: 0.385\,$\Omega$/K\\[2pt]
+NTC\enspace $\displaystyle R=R_R\,e^{B\left(\frac1T-\frac{1}{T_R}\right)}$\hfill $\displaystyle B=\frac{\ln(R_1/R_2)}{\frac{1}{T_1}-\frac{1}{T_2}}$\hfill $\displaystyle\frac{1}{R}\frac{dR}{dT}=-\frac{B}{T^2}$
+\end{formel}
+NTC immer in \textbf{Kelvin} rechnen ($+273.15$). NTC um $T_m$ linearisieren: $R_p=R(T_m)\frac{B-2T_m}{B+2T_m}$ parallel.
+\begin{beispiel}{Temperatur aus dem Widerstand}
+NTC 10\,k$\Omega$, $B=3950$\,K, gemessen 4\,k$\Omega$:\\
+$\frac1T=\frac{1}{298\,\mathrm K}+\frac{\ln0.4}{3950\,\mathrm K}$,\enspace also $T=320\ein K=47\degC$\\
+Pt100, 119.4\,$\Omega$:\enspace grob $\frac{0.194}{0.00385}=50.4\degC$, genau $50.0\degC$
+\end{beispiel}
+Kupfer: $\rho=0.0175\,\Omega$mm$^2$/m. Eigenerwärmung $\Delta T=\theta\,I^2R$, $\theta\approx0.05$\,K/mW. Pt1000: Leitungsfehler zehnmal kleiner.
+\grafik{k8_leiter}
+{\small\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+2-Leiter & $U=I(R_\vartheta+2R_L)$, $R_L=\rho\frac lA$, Fehler $\frac{2R_L}{0.385\,\Omega/\mathrm K}$\\
+3-Leiter & $R_\vartheta=\frac{2U_1-U_2}{I}$, nur bei drei gleichen Adern\\
+4-Leiter & $R_\vartheta=\frac UI$, Fühlerleitungen stromlos\\
+ratiometrisch & $R_\vartheta=\frac{R_{REF}}{G}\cdot\frac{ADC}{2^n}$, Strom $I$ fällt heraus\\
+\bottomrule
+\end{tabularx}}
+\subsection{Diode, PTAT und LM334}\label{sec:ptat}
+\begin{formel}
+\stern$\displaystyle V_{BE}=nV_T\ln\frac{I_C}{I_S}$\hfill $\displaystyle V_T=\frac{kT}{q}=25.7\ein{mV}$\hfill Drift $-2\ein{\frac{mV}{K}}$\\[2pt]
+\stern$\displaystyle\Delta V_{BE}=nV_T\ln N$\hfill steigt mit $0.086\ein{\frac{mV}{K}}\cdot n\ln N$
+\end{formel}
+$V_T$ bei $25\degC$. $I_S$ streut und hängt stark von $T$ ab. In der Differenz zweier $V_{BE}$ mit Stromdichteverhältnis $N$ fällt $I_S$ weg: \textbf{PTAT}, proportional zur absoluten Temperatur ($+0.33$\,\%/K).
+\grafik{k8_lm334}
+\begin{formel}
+PTAT-Quelle\enspace $\displaystyle I=\frac{2\,\Delta V_{BE}}{R}$, $\Delta V_{BE}=nV_T\ln N$\\[2pt]
+LM334\enspace $\displaystyle I_{SET}=\frac{227\,\mu\mathrm{V/K}\cdot T}{R_{SET}}=\frac{67.7\ein{mV}}{R_{SET}}$ bei $25\degC$
+\end{formel}
+LM334: $V_R=64$\,mV bei $25\degC$ ($+0.21$\,mV/K), braucht mindestens 1\,V über sich. Mit $R_L$ in Serie ein Thermometer: $227\,\mu\mathrm{V/K}\cdot\frac{R_L}{R_{SET}}$.
+
+\textbf{LM334 mit Diode} (rechts im Bild), unabhängig von $T$:\\
+$I_{SET}=1.06\big(\frac{V_R}{R_1}+\frac{V_R+V_D}{R_2}\big)\approx\frac{0.15\ein V}{R_1}$\hfill für $\frac{R_2}{R_1}=\frac{2-0.21}{0.21}\approx8.5$\\
+$V_{ref}=V_D+1.06\,\frac{R_1}{R_2}V_R\approx1.2\ein V$\hfill für $\frac{R_1}{R_2}\approx9$ (Faustregel 10)
+\begin{beispiel}{Thermometer mit LM334}
+$R_{SET}=227\,\Omega$ gibt $1\ein{\mu A/K}$. An $R_L=10$\,k$\Omega$ sind das 10\,mV/K, bei $25\degC$ also $10\ein{\frac{mV}{K}}\cdot298\ein K=2.98$\,V.
+\end{beispiel}
+
+\subsection{Temperaturunabhängig: Kompensation, Bandgap}\label{sec:tkomp}
+\begin{rezept}{\stern Quelle ohne Temperaturgang}
+\begin{enumerate}
+\item Ausgangsgrösse als Summe aller Beiträge schreiben.
+\item Jeden Beitrag nach $T$ ableiten: $V_{BE}$ oder Diode $-2$\,mV/K, $V_R$ $+0.21$\,mV/K, $\Delta V_{BE}$ $+0.086\,n\ln N$\,mV/K.
+\item Summe $=0$ ergibt das Widerstands\emph{verhältnis}.
+\item Absolutwert bei $25\degC$ ergibt die Widerstände selbst.
+\end{enumerate}
+\end{rezept}
+\begin{beispiel}{Konstante 1\,mA mit LM334 und Diode}
+$\frac{dI}{dT}\sim\frac{0.21}{R_1}+\frac{0.21-2}{R_2}=0$,\enspace also $R_2=8.5\,R_1$\\
+$I\approx\frac{0.15\,\mathrm V}{R_1}$:\enspace $R_1=150\,\Omega$ und $R_2=1.3$\,k$\Omega$
+\end{beispiel}
+\grafik*{k8_bandgap}
+\begin{formel}
+\stern$\displaystyle V_{ref}=V_{BE}+K\,V_T\approx1.2\ein V$\hfill $\displaystyle K=\frac{2\ein{mV/K}}{0.086\ein{mV/K}}\approx23$\\[2pt]
+Brokaw-Zelle\enspace $\displaystyle V_{ref}=V_{BE1}+K\,V_T$\hfill $\displaystyle K=2\,\frac{R_1}{R_2}\ln N$
+\end{formel}
+Der Opamp regelt beide Kollektorströme gleich. Über $R_2$ liegt $\Delta V_{BE}$, durch $R_1$ fliessen beide Ströme (Faktor 2). Für $N=8$: $\Delta V_{BE}=53$\,mV, $\frac{R_1}{R_2}=\frac{23.2}{2\ln8}=5.6$, $V_{ref}\approx0.6\ein V+0.6\ein V$.
+
+\subsection{Thermoelement}\label{sec:thermo}
+\grafik{k8_thermo}
+\begin{formel}
+$V_{mess}=V(T_1)-V(T_2)$\hfill $V(T_1)=V_{mess}+V(T_2)\ \to\ T_1$
+\end{formel}
+\textbf{Seebeck-Effekt:} Ein Temperaturunterschied entlang eines Leiters erzeugt eine Spannung, messbar nur mit zwei verschiedenen Metallen. Jeder Übergang auf Kupfer ist wieder ein Thermoelement, darum \textbf{Vergleichsstellenkompensation} (CJC): isothermer Block, ein Halbleitersensor misst $T_2$. Umkehrung: Peltier. \emph{Spannungen} addieren, nicht Temperaturen: zuerst $V(T_2)$ aus der Tabelle, dann die Summe rückwärts nachschlagen.
+
+Empfindlichkeit bei $25\degC$ in $\mu$V/K: E 61, J 52, K 40.5, T 41, S 6.
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}l*{9}{>{\centering\arraybackslash}X}@{}}
+\multicolumn{10}{@{}l}{\textbf{Typ K,} $T_2=0\degC$, dazwischen linear interpolieren:}\\
+\toprule
+$T_1$ [$^\circ$C] & 10 & 20 & 30 & 40 & 50 & 60 & 80 & 100 & 150\\
+$V$ [mV] & 0.40 & 0.80 & 1.20 & 1.61 & 2.02 & 2.44 & 3.27 & 4.10 & 6.14\\ \midrule
+$T_1$ [$^\circ$C] & 200 & 300 & 400 & 500 & 600 & 700 & 800 & 1000 & 1200\\
+$V$ [mV] & 8.14 & 12.21 & 16.40 & 20.64 & 24.91 & 29.13 & 33.28 & 41.28 & 48.84\\
+\bottomrule
+\end{tabularx}}
+\begin{beispiel}{Typ K, $V_{mess}=12.0$\,mV, $T_2=23\degC$}
+$V(23\degC)=0.92$\,mV, Summe 12.92\,mV, Tabelle: $T_1=317\degC$
+\end{beispiel}

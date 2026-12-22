@@ -1,0 +1,13 @@
+% Synchron gleichgerichtete Signale (Referenz +-1) und ihr Mittelwert
+\begin{tikzpicture}[font=\scriptsize]
+  \pgfmathsetmacro{\B}{1.72}
+  \foreach \k/\n/\p/\t/\m in {0/1/0/{$f_0$, $\varphi=0$}/{$\frac{2}{\pi}A_0$},1/1/45/{$f_0$, $\varphi=45\grad$}/{$0.45A_0$},2/1/90/{$f_0$, $\varphi=90\grad$}/{$0$},3/3/0/{$3f_0$, $\varphi=0$}/{$\frac13\!\cdot\!\frac2\pi A_0$}}{
+    \begin{scope}[shift={(\k*2.27,0)},x=\B cm,y=0.5cm]
+      \fill[blau!16] plot[domain=0:0.5,samples=61] (\x,{sin(360*\n*\x+\p)}) -- (0.5,0) -- (0,0) -- cycle;
+      \fill[blau!16] plot[domain=0.5:1,samples=61] (\x,{-sin(360*\n*\x+\p)}) -- (1,0) -- (0.5,0) -- cycle;
+      \draw[sig] plot[domain=0:0.5,samples=61] (\x,{sin(360*\n*\x+\p)}) -- plot[domain=0.5:1,samples=61] (\x,{-sin(360*\n*\x+\p)});
+      \draw[achse] (0,0) -- (1.12,0); \draw[achse] (0,-1.15) -- (0,1.45);
+      \draw[grau] (1,0.12) -- (1,-0.12) node[above right,inner sep=0.2mm,yshift=1.3mm,black] {$T_0$};
+      \node[anchor=base] at (0.52,1.55) {\t}; \node[anchor=base,orange] at (0.52,-2.0) {$\overline V=$\,\m};
+    \end{scope}}
+\end{tikzpicture}
