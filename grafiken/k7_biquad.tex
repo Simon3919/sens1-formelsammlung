@@ -1,8 +1,10 @@
-% Filter 2. Ordnung: gedaempfter und idealer Integrator in einer Schleife
+% gm-C-Filter 2. Ordnung: zwei Integratoren, k3 daempft, k4 schliesst die Schleife
 \begin{tikzpicture}[schaltung]
-  \node[block] (a) at (3,0) {$A$}; \pic at (12,0) {summe}; \node[block,minimum width=13mm,minimum height=8mm] (i) at (26,0) {$\displaystyle\frac{\omega_1}{s+\omega_q}$}; \node[block,minimum width=11mm,minimum height=8mm] (j) at (49,0) {$\displaystyle\frac{\omega_2}{s}$};
-  \draw[->] (-6,0) node[klemme=left:$V_{in}$]{} -- (a); \draw[->] (a) -- (10.5,0); \draw[->] (13.5,0) -- (i); \draw[->] (i) -- (j); \draw (j) -- (64,0) node[klemme=right:Tiefpass]{};
-  \draw[->] (59,0) -- (59,-7) -- (12,-7) -- (12,-1.5); \node[right,inner sep=0.5mm] at (12.2,-2.6) {$-$};
-  \draw (37.6,0) -- (37.6,6) -- (64,6) node[klemme=right:Bandpass]{}; \knoten{(37.6,0),(59,0)}
-  \node[grau,font=\tiny,below,inner sep=0.7mm] at (35.5,-7) {genau einer der Integratoren invertiert, sonst schwingt die Schleife};
+  \node[block] (a) at (0,0) {$k_1$}; \pic at (9,0) {summe}; \node[block,minimum width=12mm,minimum height=8mm] (i) at (21,0) {$\displaystyle\frac{g_{m1}}{sC_1}$};
+  \node[block] (b) at (38,0) {$k_2$}; \node[block,minimum width=12mm,minimum height=8mm] (j) at (53,0) {$\displaystyle\frac{g_{m2}}{sC_2}$};
+  \node[block] (c) at (21,-8.4) {$k_3$}; \node[block] (d) at (38,8.4) {$k_4$};
+  \draw[->] (-8,0) node[klemme=left:$V_{in}$]{} -- (a); \draw[->] (a) -- (7.5,0); \draw[->] (10.5,0) -- (i); \draw[->] (i) -- (b); \draw[->] (b) -- (j); \draw (j) -- (69,0) node[klemme=right:$V_{TP}$]{};
+  \draw[->] (63.4,0) -- (63.4,8.4) -- (d); \draw[->] (d) -- (9,8.4) -- (9,1.5); \node[right,inner sep=0.5mm] at (9.2,2.7) {$-$};
+  \draw[->] (31.2,0) -- (31.2,-8.4) -- (c); \draw[->] (c) -- (9,-8.4) -- (9,-1.5); \node[right,inner sep=0.5mm] at (9.2,-2.7) {$-$};
+  \draw (31.2,-8.4) -- (42,-8.4) node[klemme=right:$V_{BP}$]{}; \knoten{(31.2,0),(31.2,-8.4),(63.4,0)}
 \end{tikzpicture}

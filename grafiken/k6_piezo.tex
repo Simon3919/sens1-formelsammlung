@@ -1,0 +1,9 @@
+% Piezo-Kraftsensor mit Ladungsverstaerker
+\begin{tikzpicture}[schaltung]
+  \pic at (0,0) {opv}; \draw (0,-1.8) -- (-1.4,-1.8); \pic at (-1.4,-1.8) {masse};
+  \draw (-34.6,1.8) -- (0,1.8) (-3.4,1.8) -- (-3.4,10) to[R=$R_g$] (8,10) -- (8,0) (-3.4,5.5) to[Cs=$C_g$] (8,5.5);
+  \draw (6.2,0) -- (11.4,0) node[klemme=right:$U_a$]{};
+  \draw (-34.6,-5.8) to[I={$Q=d\,F$}] (-34.6,1.8) (-25.4,1.8) to[C=$C_p$] (-25.4,-5.8) (-15.2,1.8) to[C=$C_{Kabel}$] (-15.2,-5.8);
+  \foreach \x in {-34.6,-25.4,-15.2} \pic at (\x,-5.8) {masse};
+  \knoten{(-25.4,1.8),(-15.2,1.8),(-3.4,1.8),(-3.4,5.5),(8,5.5),(8,0)}
+\end{tikzpicture}

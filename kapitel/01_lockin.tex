@@ -2,7 +2,7 @@
 \section{AC-Messung und Lock-In}\label{kap:lockin}
 \subsection{Spitzenwert und Gleichrichter}\label{sec:gleichrichter}
 \grafik{k1_gleichrichter}
-\textbf{Links Spitzenwert-Detektor:} $V_{in}>V_{out}$: $D_2$ leitet und lädt $C_1$. Sonst schliesst $D_1$ die Schleife, der Opamp sättigt nicht. \textbf{Rechts Vollweg-Gleichrichter:} $u_a=\abs{u_e}$, für $u_e<0$ sperrt $D_2$ und der obere Pfad allein ergibt $-u_e$. Passiv (nur Diode und $C$) fehlen 0.7\,V, dazu kommen $+2$\,mV/K Drift.
+\textbf{Links Spitzenwert-Detektor:} $V_{in}>V_{out}$: $D_2$ leitet und lädt $C_1$. Sonst schliesst $D_1$ die Schleife: Der Opamp sättigt nicht und bleibt schnell. \textbf{Rechts Vollweg-Gleichrichter:} $u_a=\abs{u_e}$, für $u_e<0$ sperrt $D_2$ und der obere Pfad allein ergibt $-u_e$. Passiv (nur Diode und $C$) fehlen 0.7\,V, dazu kommen $+2$\,mV/K Drift. Brücke: $\abs V-2V_D$, anderes Bezugspotential.
 
 Spitzenwert: einfach, aber Störspitzen gehen voll ein. Gleichrichten und mitteln (Sinus: Vollweg $\frac2\pi V_p$, Einweg $\frac1\pi V_p$): weniger Rauschen, keine Phaseninformation.
 

@@ -30,7 +30,7 @@ Steigung in dB/Dek. Die Phase ändert sich zwischen $0.1f_0$ und $10f_0$. Auf ei
 \stern$i=C\frac{du}{dt}$\hfill $Q=CU$\hfill $u(t)=U_\infty+(U_0-U_\infty)\,e^{-t/\tau}$\\[2pt]
 \stern 2.\ Ordnung\enspace $\displaystyle H=\frac{A}{\frac{s^2}{\omega_0^2}+\frac{s}{Q\omega_0}+1}$\hfill Schwingkreis\enspace $\displaystyle\omega_0=\frac{1}{\sqrt{LC}}$
 \end{formel}
-\stern$\omega_0$ und $Q$ immer durch Koeffizientenvergleich bestimmen. Der Zähler gibt bei gleichem Nenner den Typ: $A$ Tiefpass, $A\frac{s}{Q\omega_0}$ Bandpass (Breite $\frac{f_0}{Q}$), $A\frac{s^2}{\omega_0^2}$ Hochpass. $Q\le0.5$: kein Überschwingen, $Q=0.707$: maximal flach. Rest nach $t$: $2.3\,\tau$ 10\,\%, $4.6\,\tau$ 1\,\%, $6.9\,\tau$ 0.1\,\%, auf $n$ Bit $0.69\,n\,\tau$.
+\stern$\omega_0$ und $Q$ durch Koeffizientenvergleich bestimmen. Der Zähler zeigt den Typ: $A$ Tiefpass, $A\frac{s}{Q\omega_0}$ Bandpass (Breite $\frac{f_0}{Q}$), $A\frac{s^2}{\omega_0^2}$ Hochpass. $Q\le0.5$: kein Überschwingen, $Q=0.707$: maximal flach. Rest nach $t$: $4.6\,\tau$ 1\,\%, $6.9\,\tau$ 0.1\,\%.
 
 \stern Mehrere Quellen: Superposition. Knoten: \mbox{$\sum I=0$}. Teiler mit Last: zuerst Ersatzquelle $V_0\frac{R_2}{R_1+R_2}$ mit $R_1\pa R_2$. $1\ein{k\Omega}\cdot1\ein{nF}=1\ein{\mu s}$ heisst Eckfrequenz 159\,kHz.
 
@@ -48,25 +48,14 @@ Mittelwert von $\abs V$ & $2\hat V/\pi$ & $\hat V$ & $\hat V/2$\\
 Rechteck $\pm1$:\enspace $\frac4\pi\big(\sin\omega t+\frac13\sin3\omega t+\frac15\sin5\omega t+\dots\big)$\\[2pt]
 $\sin a\sin b=\frac12[\cos(a{-}b)-\cos(a{+}b)]$\\
 $\cos a\cos b=\frac12[\cos(a{-}b)+\cos(a{+}b)]$\\
-$\sin a\cos b=\frac12[\sin(a{-}b)+\sin(a{+}b)]$\\[2pt]
+$\sin a\cos b=\frac12[\sin(a{-}b)+\sin(a{+}b)]$
+\end{formel}
+\begin{formel}
 \stern ADC\enspace $LSB=\frac{V_{FS}}{2^n}$\hfill $n\ge\log_2\frac{\text{Bereich}}{\text{Auflösung}}$\hfill $\log_2x=\frac{\ln x}{\ln2}$
 \end{formel}
-$2^8=256$, $2^{10}=1024$, $2^{12}=4096$, $2^{14}=16384$, $2^{16}=65536$. Rauschen: $V_{eff}=e_n\sqrt{1.57\,f_{3dB}}$ mit $e_n$ in nV/$\sqrt{\mathrm{Hz}}$, unabhängige Quellen quadratisch addieren. Mitteln über $N$ Werte: Rauschen durch $\sqrt N$. \stern Idealer ADC: $SNR=6.02\,n+1.76$\,dB, also 6\,dB pro Bit. Doppelte Abtastrate und Digitalfilter: $+3$\,dB. \stern$RC$ vor dem ADC: Anti-Aliasing mit $f_g=\frac{1}{2\pi RC}<\frac{f_s}{2}$, und $C$ liefert die Ladung beim Abtasten.
-
-\subsection{Sigma-Delta-Wandler}\label{sec:sigma}
+Rauschen: $V_{eff}=e_n\sqrt{1.57\,f_{3dB}}$ mit $e_n$ in nV/$\sqrt{\mathrm{Hz}}$, unabhängige Quellen quadratisch addieren. Mitteln über $N$ Werte: Rauschen durch $\sqrt N$. Idealer ADC: $SNR=6.02\,n+1.76$\,dB, also 6\,dB pro Bit. \stern$RC$ vor dem ADC: Anti-Aliasing mit $f_g=\frac{1}{2\pi RC}<\frac{f_s}{2}$, und $C$ liefert die Ladung beim Abtasten.
+\thema{Sigma-Delta-Wandler}\phantomsection\label{sec:sigma} Regelt den Mittelwert des Bitstroms auf $V_{in}$ \siehe{sec:mitteln}, \auch{sec:cdc}. Meist in SC-Technik: genau, weil nur Takt und $C$-Verhältnisse zählen.
 \grafik*{k9_sigma}
-\stern\textbf{Modulator:} tastet stark über, quantisiert grob (meist 1 Bit) und schiebt das Quantisierungsrauschen zu hohen Frequenzen (Noise Shaping). Die Schleife regelt den Mittelwert des Bitstroms auf $V_{in}$ \siehe{sec:mitteln}. \textbf{Digitalfilter:} entfernt das Rauschen ausserhalb des Signalbands und senkt die Datenrate (Dezimation).
-
-{\small
-\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
-\toprule
-\stern Anzahl Integratoren (Ordnung $L$) & 0 & 1 & 2 & 3\\ \midrule
-$SNR$ pro Verdopplung von $f_s$: $6L+3$\,dB & 3 & 9 & 15 & 21\\
-in Bit (6\,dB pro Bit) & 0.5 & 1.5 & 2.5 & 3.5\\
-\bottomrule
-\end{tabularx}}
-\stern Meist in SC-Technik: $C$-Verhältnisse sind im IC genau, die Zeitkonstante folgt dem Takt. Für langsame Signale mit hoher Auflösung (Brücke, Temperatur, Audio), nutzbar bis weit unter $f_s/2$.
-\thema{\stern MEMS-Beschleunigungssensor im Regelkreis} Aus $a$ wird durch zweimal Integrieren die Auslenkung $x$, kapazitiv gemessen \siehe{sec:capphase}. Eine elektrostatische Kraft hält die Masse in der Ruhelage, der Bitstrom ist das Mass für $a$ (Sigma-Delta-Prinzip). Zwei Integratoren drehen $-180\grad$: Ein Lead-Kompensator hebt die Phase und stabilisiert die Schleife.
 
 \subsection{Konstanten und Normreihen}\label{sec:konst}
 {\small
@@ -93,17 +82,7 @@ Thermoelement & 4\,mV pro 100\,K (Typ K)\\
 \bottomrule
 \end{tabularx}\par}
 
-\subsection{Weitere Begriffe und Anwendungen}\label{sec:begriffe}
-\stern\textbf{CML:} Logik mit Differenzstufen. Ein konstanter Strom $I$ wird zwischen zwei Lastwiderständen $R$ umgeschaltet: Hub pro Ausgang $IR$, differentiell $V_{pp}=2\,IR$, Umladen grob $t=\frac{C\,\Delta V}{I}$, genau mit $\tau=RC$ (Kreuzung nach $0.69\,\tau$). Schneller und störungsärmer als CMOS (kleiner Hub, konstanter Speisestrom), aber dauernd Leistung und zwei Leitungen.\\
-\stern\textbf{VHDL-AMS:} analoge, digitale und mechanische Teile gemeinsam modellieren und simulieren. \texttt{quantity v across i through a to b}: Zweig von a nach b, \texttt{electrical\_ref}: Masse, \texttt{==}: Gleichung, \texttt{v\textquotesingle dot}: Ableitung. \texttt{i==v/R} ist ein Widerstand, \texttt{i==C*v\textquotesingle dot} ein Kondensator.\\
-\stern\textbf{0.35-$\mu$m-Technologie:} kleinste Gatelänge der MOSFET.
-
-\textbf{Ultraschall in der Medizin:} 1--40\,MHz. Höhere Frequenz heisst feinere Auflösung, aber weniger Tiefe (ca.\ 1\,dB pro cm und MHz). Gel koppelt an, Time-Gain-Control verstärkt späte Echos mehr, Beamforming lenkt den Strahl mit Verzögerungen pro Element.
+\subsection{Weitere kapazitive Sensoren}\label{sec:begriffe}
+\textbf{Koplanare Elektroden:} $C=l\,\dfrac{\pi\,\varepsilon_0\varepsilon_r}{\ln\big(\frac{\pi(d-w)}{w+t}+1\big)}$ mit $l$ Länge, $w$ Breite, $t$ Dicke und $d$ \emph{Mitten}abstand. $\varepsilon_r$ der Sensorseite, falls $d\gg$ Printdicke, bei $d\approx$ Printdicke Mittelwert beider Seiten.
 
 \textbf{Vortex-Durchfluss:} Wirbelfrequenz $\sim v$, gemessen mit einem Differentialkondensator ($C_0$ bis 200\,pF, $\Delta C$ ab 60\,aF): kompensieren, dann CDC. \textbf{Schiebelehre:} 8 Zonen zu $45\grad$ grob, dazwischen fein aus dem Verhältnis der Nachbarsignale.
-
-\textbf{Druck:} $p+\rho gz+\frac\rho2u^2=$ konst.\ (Bernoulli). Luftdruck: 1\,hPa pro 8\,m, genauer $p_0\,e^{-H/8.4\,\mathrm{km}}$. 1\,mmHg $=133$\,Pa.
-
-\textbf{Platin Klasse A:} $\pm(0.15+0.002\abs\vartheta)$\,K, \textbf{B:} $\pm(0.30+0.005\abs\vartheta)$\,K.
-
-{\small\textbf{Thermoelemente:} E NiCr/CuNi, J Fe/CuNi, K NiCr/Ni, T Cu/CuNi, S PtRh/Pt.\par}

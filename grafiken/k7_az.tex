@@ -1,0 +1,11 @@
+% Autozero-Verstärker: Hauptverstärker AB, Korrekturverstärker AA mit Zusatzeingang VN
+\begin{tikzpicture}[schaltung]
+  \pic at (0,0) {opv+}; \pic at (0,-14) {opv+}; \node[above right,inner sep=0.3mm] at (2.6,1.9) {$A_B$}; \node[above right,inner sep=0.3mm] at (2.6,-12.1) {$A_A$};
+  \draw (-15,1.8) node[klemme=left:$V_{I+}$]{} -- (0,1.8) (-15,-1.8) node[klemme=left:$V_{I-}$]{} -- (0,-1.8) (6.2,0) -- (27,0) node[klemme=right:$V_{out}$]{};
+  \draw (-6,1.8) -- (-6,-3.6) to[S'=\textcolor{blau}{$\Phi_B$}] (-6,-12.2) -- (0,-12.2) (-6,-12.2) to[S'=\textcolor{blau}{$\Phi_A$}] (-6,-19.4) (-12,-1.8) -- (-12,-19.4) -- (-1.8,-19.4) -- (-1.8,-15.8) -- (0,-15.8);
+  \draw (6.2,-14) -- (9,-14) to[S=\textcolor{blau}{$\Phi_A$}] (16.4,-14) -- (20,-14) to[C=$C_{M1}$] (20,-19.6) (9,-14) -- (9,-8) to[S=\textcolor{blau}{$\Phi_B$}] (16.4,-8) -- (30,-8) to[C=$C_{M2}$] (30,-13); \pic at (20,-19.6) {masse}; \pic at (30,-13) {masse};
+  \draw[orange,->] (16.4,-8) -- (16.4,-3.6) -- (3.6,-3.6) -- (3.6,-1.5); \draw[orange,->] (16.4,-14) -- (16.4,-19) -- (3.6,-19) -- (3.6,-15.5);
+  \node[orange,anchor=north west,inner sep=0.5mm] at (3.6,-3.6) {$V_{NB}$}; \node[orange,anchor=north west,inner sep=0.5mm] at (3.6,-19) {$V_{NA}$};
+  \knoten{(-6,1.8),(-6,-12.2),(-6,-19.4),(-12,-1.8),(9,-14),(16.4,-14),(16.4,-8)}
+  \node[align=left,anchor=north west,text width=26mm,inner sep=0pt] at (40,3) {$\Phi_A$: Eingang von $A_A$ kurzgeschlossen, $C_{M1}$ speichert die Korrektur für $V_{osA}$.\\[2pt]$\Phi_B$: $A_A$ misst $V_d$ und regelt $A_B$ über $C_{M2}$ auf Offset null.};
+\end{tikzpicture}

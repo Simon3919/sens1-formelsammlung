@@ -25,13 +25,13 @@ Platin\enspace $R=R_0(1+a\vartheta+b\vartheta^2)$\hfill grob $R_0(1+0.00385\,\va
 $\displaystyle\vartheta=\frac{-a+\sqrt{a^2-4b\,(1-R/R_0)}}{2b}$\hfill Pt100: 0.385\,$\Omega$/K\\[2pt]
 NTC\enspace $\displaystyle R=R_R\,e^{B\left(\frac1T-\frac{1}{T_R}\right)}$\hfill $\displaystyle B=\frac{\ln(R_1/R_2)}{\frac{1}{T_1}-\frac{1}{T_2}}$\hfill $\displaystyle\frac{1}{R}\frac{dR}{dT}=-\frac{B}{T^2}$
 \end{formel}
-NTC immer in \textbf{Kelvin} rechnen ($+273.15$). NTC um $T_m$ linearisieren: $R_p=R(T_m)\frac{B-2T_m}{B+2T_m}$ parallel.
+Platin Klasse A \mbox{$\pm(0.15+0.002\abs\vartheta)$\,K}, B \mbox{$\pm(0.30+0.005\abs\vartheta)$\,K}. NTC immer in \textbf{Kelvin} rechnen ($+273.15$). NTC um $T_m$ linearisieren: $R_p=R(T_m)\frac{B-2T_m}{B+2T_m}$ parallel.
 \begin{beispiel}{Temperatur aus dem Widerstand}
 NTC 10\,k$\Omega$, $B=3950$\,K, gemessen 4\,k$\Omega$:\\
 $\frac1T=\frac{1}{298\,\mathrm K}+\frac{\ln0.4}{3950\,\mathrm K}$,\enspace also $T=320\ein K=47\degC$\\
 Pt100, 119.4\,$\Omega$:\enspace grob $\frac{0.194}{0.00385}=50.4\degC$, genau $50.0\degC$
 \end{beispiel}
-Kupfer: $\rho=0.0175\,\Omega$mm$^2$/m. Eigenerwärmung $\Delta T=\theta\,I^2R$, $\theta\approx0.05$\,K/mW. Pt1000: Leitungsfehler zehnmal kleiner.
+Kupfer: $\rho=0.0175\,\Omega$mm$^2$/m. Eigenerwärmung $\Delta T=\theta\,I^2R$, $\theta\approx0.05$\,K/mW: kleiner Strom, aber dann auch kleines Signal. Pt1000: Leitungsfehler zehnmal kleiner.
 \grafik{k8_leiter}
 {\small\renewcommand{\arraystretch}{1.5}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
@@ -75,11 +75,11 @@ $R_{SET}=227\,\Omega$ gibt $1\ein{\mu A/K}$. An $R_L=10$\,k$\Omega$ sind das 10\
 $\frac{dI}{dT}\sim\frac{0.21}{R_1}+\frac{0.21-2}{R_2}=0$,\enspace also $R_2=8.5\,R_1$\\
 $I\approx\frac{0.15\,\mathrm V}{R_1}$:\enspace $R_1=150\,\Omega$ und $R_2=1.3$\,k$\Omega$
 \end{beispiel}
-\grafik*{k8_bandgap}
 \begin{formel}
 \stern$\displaystyle V_{ref}=V_{BE}+K\,V_T\approx1.2\ein V$\hfill $\displaystyle K=\frac{2\ein{mV/K}}{0.086\ein{mV/K}}\approx23$\\[2pt]
 Brokaw-Zelle\enspace $\displaystyle V_{ref}=V_{BE1}+K\,V_T$\hfill $\displaystyle K=2\,\frac{R_1}{R_2}\ln N$
 \end{formel}
+\grafik*{k8_bandgap}
 Der Opamp regelt beide Kollektorströme gleich. Über $R_2$ liegt $\Delta V_{BE}$, durch $R_1$ fliessen beide Ströme (Faktor 2). Für $N=8$: $\Delta V_{BE}=53$\,mV, $\frac{R_1}{R_2}=\frac{23.2}{2\ln8}=5.6$, $V_{ref}\approx0.6\ein V+0.6\ein V$.
 
 \subsection{Thermoelement}\label{sec:thermo}
@@ -89,7 +89,16 @@ $V_{mess}=V(T_1)-V(T_2)$\hfill $V(T_1)=V_{mess}+V(T_2)\ \to\ T_1$
 \end{formel}
 \textbf{Seebeck-Effekt:} Ein Temperaturunterschied entlang eines Leiters erzeugt eine Spannung, messbar nur mit zwei verschiedenen Metallen. Jeder Übergang auf Kupfer ist wieder ein Thermoelement, darum \textbf{Vergleichsstellenkompensation} (CJC): isothermer Block, ein Halbleitersensor misst $T_2$. Umkehrung: Peltier. \emph{Spannungen} addieren, nicht Temperaturen: zuerst $V(T_2)$ aus der Tabelle, dann die Summe rückwärts nachschlagen.
 
-Empfindlichkeit bei $25\degC$ in $\mu$V/K: E 61, J 52, K 40.5, T 41, S 6.
+{\small
+\begin{tabularx}{\linewidth}{@{}l*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Typ & E & J & K & T & S\\ \midrule
+Plus & NiCr & Fe & NiCr & Cu & PtRh\\
+Minus & CuNi & CuNi & Ni & CuNi & Pt\\
+bis [$^\circ$C] & 980 & 760 & 1260 & 400 & 1540\\
+$\mu$V/K bei $25\degC$ & 61 & 52 & 40.5 & 41 & 6\\
+\bottomrule
+\end{tabularx}}
 {\small\setlength{\tabcolsep}{2pt}
 \begin{tabularx}{\linewidth}{@{}l*{9}{>{\centering\arraybackslash}X}@{}}
 \multicolumn{10}{@{}l}{\textbf{Typ K,} $T_2=0\degC$, dazwischen linear interpolieren:}\\
@@ -103,3 +112,4 @@ $V$ [mV] & 8.14 & 12.21 & 16.40 & 20.64 & 24.91 & 29.13 & 33.28 & 41.28 & 48.84\
 \begin{beispiel}{Typ K, $V_{mess}=12.0$\,mV, $T_2=23\degC$}
 $V(23\degC)=0.92$\,mV, Summe 12.92\,mV, Tabelle: $T_1=317\degC$
 \end{beispiel}
+Bei Typ K geben schon 40\,$\mu$V Offset 1\,K Fehler: Autozero- oder Chopper-Verstärker nehmen \siehe{sec:chopper}.

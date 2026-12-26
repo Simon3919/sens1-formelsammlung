@@ -6,7 +6,7 @@ Luft:\enspace $c=344\,\frac{\mathrm m}{\mathrm s}+0.6\,\frac{\mathrm m}{\mathrm{
 Fluid $c=\sqrt{K/\rho}$\hfill Stab $c=\sqrt{E/\rho}$\\[2pt]
 \stern Pegel\enspace $\displaystyle L=20\log\frac{p}{20\ein{\mu Pa}}$\hfill Punktquelle\enspace $\displaystyle p\sim\frac1r,\ \ I\sim\frac{1}{r^2}$
 \end{formel}
-\stern$p$ ist der Effektivwert. Doppelte Distanz: halber Druck, $-6$\,dB. Dazu Absorption: Faktor $10^{-\alpha x/20}$, $\alpha\sim f^2$ (Luft: 10\,kHz 0.01, 40\,kHz 0.2 und feucht bis 1.3, 1\,MHz 100\,dB/m). Tiefe Frequenz: grosse Reichweite, grobe Auflösung.
+\stern$p$ ist der Effektivwert. Doppelte Distanz: halber Druck, $-6$\,dB. Dazu Absorption: Faktor $10^{-\alpha x/20}$, $\alpha\sim f^2$ (Luft: 10\,kHz 0.01, 40\,kHz 0.2 und feucht bis 1.3, 100\,kHz 1, 1\,MHz 100\,dB/m). Tiefe Frequenz: grosse Reichweite, grobe Auflösung.
 \begin{formel}
 $Z=\rho c$\hfill Reflexion\enspace $\displaystyle R=\Big(\frac{Z_2-Z_1}{Z_2+Z_1}\Big)^2$\hfill $T=1-R$
 \end{formel}
@@ -19,11 +19,11 @@ Doppler\enspace $\displaystyle f_E=f_S\,\frac{c-v_E}{c-v_S}$\hfill falls $v_E=0$
 $v_E$, $v_S$ positiv \emph{in Richtung der Schallwelle}. Kontrolle: Annähern gibt höhere Frequenz. Echo an bewegtem Objekt: zweimal anwenden, $\Delta f\approx\frac{2v}{c}f_S$.
 
 \subsection{Piezo-Wandler}\label{sec:piezo}
-Direkter Effekt (Sensor): $Q=d\,F$, $U=\frac{dF}{C}$. Inverser Effekt (Aktor): Spannung verformt. Dickenschwinger: Dicke $=\lambda/2$.
-\grafik*{k4_piezo}
+Direkter Effekt (Sensor): $Q=d\,F$, $U=\frac{dF}{C}$. Inverser Effekt (Aktor): Spannung verformt. Dickenschwinger: Dicke $=\lambda/2$. Piezo\emph{resistiv} ist etwas anderes: Dort ändert $R$.
 \begin{formel}
 \stern Serie\enspace $\displaystyle f_s=\frac{1}{2\pi\sqrt{L_sC_s}}$\hfill Parallel\enspace $\displaystyle f_p=\frac{1}{2\pi\sqrt{L_s\frac{C_dC_s}{C_d+C_s}}}$\hfill $f_p>f_s$
 \end{formel}
+\grafik*{k4_piezo}
 \stern\textbf{Senden bei $f_s$:} $\abs Z$ minimal, Schalldruck maximal. \textbf{Empfangen bei $f_p$:} $\abs Z$ und Empfindlichkeit maximal. Darum Paare mit $f_{s,Sender}=f_{p,Empf.}$, sonst eine Frequenz dazwischen. $f_s$ driftet mit $-300$ bis $-400$\,ppm/K.
 \begin{rezept}{\stern Ersatzschaltung aus dem Datenblatt}
 \begin{enumerate}
@@ -47,4 +47,4 @@ $R_s=\frac{400\,\Omega}{\sqrt{1-0.211^2}}=409\,\Omega$\hfill $Q_s=\frac{1}{409\,
 \end{formel}
 $B=f_2-f_1$ bei $-3$\,dB, $t_1$ bis 37\,\%. Von 100 auf 37\,\% vergehen $Q/\pi$ Perioden, auf 1\,\% etwa $1.5\,Q$. Hohe Güte: grosses Signal, aber schmalbandig, langsames Ein- und Ausschwingen. \stern Aus $\abs Z$ in Serienresonanz: Grenzen bei $\sqrt2\,\abs{Z_s}$.
 
-\textbf{Buzzer:} External Drive bekommt die Frequenz von aussen, Self Drive koppelt über eine dritte Elektrode zurück und schwingt mit DC selbst auf Resonanz. Geschlossene Bauform: wasserdicht, aber ca.\ 20-mal weniger Signal.
+\textbf{Buzzer:} External Drive bekommt die Frequenz von aussen, Self Drive koppelt über eine dritte Elektrode zurück und schwingt mit DC selbst auf Resonanz. Geschlossene Bauform: wasserdicht, aber ca.\ 20-mal weniger Signal. Elektromagnetisch: lauter, besserer Klang, aber mehr Leistung.

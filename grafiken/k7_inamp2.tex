@@ -1,0 +1,8 @@
+% InAmp aus zwei Opamps
+\begin{tikzpicture}[schaltung]
+  \pic (a) at (12,0) {opv}; \pic (b) at (35.6,0) {opv};
+  \draw (0,7.6) node[klemme=left:$V_{Ref}$]{} to[R=$R_1$] (9.6,7.6) to[R=$R_2$] (20.8,7.6) to[R=$R_2$] (33.2,7.6) to[R=$R_1$] (44.4,7.6) -- (44.4,0);
+  \draw (9.6,7.6) -- (9.6,1.8) -- (12,1.8) (18.2,0) -- (20.8,0) -- (20.8,7.6) (33.2,7.6) -- (33.2,1.8) -- (35.6,1.8) (41.8,0) -- (49.4,0) node[klemme=right:$V_{out}$]{};
+  \draw (6,-1.8) node[klemme=left:$V_{IN1}$]{} -- (12,-1.8) (29.8,-1.8) node[klemme=left:$V_{IN2}$]{} -- (35.6,-1.8);
+  \knoten{(9.6,7.6),(20.8,7.6),(33.2,7.6),(44.4,0)}
+\end{tikzpicture}

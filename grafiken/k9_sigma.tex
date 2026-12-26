@@ -1,8 +1,7 @@
-% Sigma-Delta-Wandler: Modulator und Digitalfilter
+% Sigma-Delta-Wandler: Modulator (1. Ordnung) und Digitalfilter
 \begin{tikzpicture}[schaltung]
   \draw[grau,densely dashed,rounded corners=1.5mm] (1.6,-11.4) rectangle (43.6,5.2); \node[grau,anchor=south west,inner sep=0.8mm] at (1.6,5.0) {Modulator};
-  \pic at (7,0) {summe}; \node[block,minimum width=9mm] (i) at (18,0) {$\int$}; \node[block,minimum width=9mm] (q) at (32,0) {ADC}; \node[block,minimum width=9mm] (d) at (25,-7.6) {DAC}; \node[block,minimum width=17mm,minimum height=8mm,align=center] (f) at (63.4,0) {Tiefpass und\\Dezimation};
+  \pic at (7,0) {summe}; \node[block,minimum width=9mm] (i) at (18,0) {$\int$}; \node[block,minimum width=9mm] (q) at (32,0) {ADC}; \node[block,minimum width=9mm] (d) at (25,-7.6) {DAC}; \node[block,minimum width=13mm,minimum height=8mm,align=center] (f) at (63.4,0) {Digital-\\filter};
   \draw[->] (-1.2,0) node[klemme=left:$V_{in}$]{} -- (5.5,0); \draw[->] (8.5,0) -- (i); \draw[->] (i) -- (q); \draw[->] (q) -- (f); \node[above,inner sep=0.9mm,font=\tiny] at (49.0,0) {Bitstrom}; \draw (f) -- (75.2,0) node[klemme=right:$n$ Bit]{};
   \draw[->] (40.6,0) -- (40.6,-7.6) -- (d); \draw[->] (d) -- (7,-7.6) -- (7,-1.5); \node[right,inner sep=0.5mm] at (7.2,-2.6) {$-$}; \knoten{(40.6,0)}
-  \node[grau,anchor=south,inner sep=0.8mm] at (63.4,3.8) {Digitalfilter};
 \end{tikzpicture}

@@ -15,7 +15,7 @@ DiffAmp & $\frac{R_2}{R_1}$ & Widerstände belasten die Quelle, Gleichtakt darf 
 \end{tabularx}}
 \thema{\stern Im Schaltbild erkennen} Differenzpaar, dann hochohmiger Knoten mit $C$ und Endstufe: VFA. opn an den Emittern einer Gegentaktstufe: CFA. Differenzpaar mit Stromspiegeln, Bias-Pin, keine Endstufe: OTA (mit Buffer dahinter ein Opamp). Pin $V_{OCM}$: FDA. Zwei Eingangsverstärker mit gemeinsamem $R_G$: InAmp. Dioden antiparallel zwischen opp und opn begrenzen $V_d$: Schutz und kürzere Erholzeit, aber nicht als Komparator brauchen.
 
-\subsection{Differenzstufe und OTA}\label{sec:ota}
+\subsection{Differenzstufe, OTA und gm-C-Filter}\label{sec:ota}
 \grafik*{k7_ota}
 \begin{formel}
 \stern$\displaystyle I_{C1}-I_{C2}=I_B\tanh\frac{V_D}{2nV_T}$\hfill $\displaystyle g_m=\frac{I_B}{2\,n\,V_T}$\hfill $V_T=\frac{kT}{q}\approx25\ein{mV}$\\[2pt]
@@ -27,11 +27,11 @@ DiffAmp & $\frac{R_2}{R_1}$ & Widerstände belasten die Quelle, Gleichtakt darf 
 \begin{formel}
 \stern Integrator $\displaystyle\frac{g_m}{sC}$\hfill Tiefpass $\displaystyle\frac{k_1}{k_2}\cdot\frac{1}{1+s\frac{C}{k_2g_m}}$\hfill $\displaystyle f_{3dB}=\frac{k_2\,g_m}{2\pi C}\sim I_B$
 \end{formel}
-$k_1$ hält den OTA im linearen Bereich. Zwei Stufen \siehe{sec:filter}.
+$k_1$ hält den OTA im linearen Bereich.
 \begin{rezept}{\stern Übertragungsfunktion mit gm-Stufen}
 \begin{enumerate}
 \item Blockbild: Teiler $\to k$,\enspace OTA mit $C\to\frac{g_m}{sC}$,\enspace Buffer $\to1$.
-\item $H=\frac{\text{Vorwärtspfad}}{1+\text{Schleife}}$, dann auf $\frac{1}{1+s/\omega_0}$ bringen.
+\item $H=\frac{\sum\text{Vorwärtspfade}}{1+\sum\text{Schleifen}}$, dann auf die Normalform bringen und Koeffizienten vergleichen \siehe{sec:netz}.
 \item Störung (Offset des Buffers): eigener Vorwärtspfad (hier 1), gleicher Nenner. Gibt Hochpass $\frac{sC}{sC+k_2g_m}$, der Offset wird ausgeregelt.
 \end{enumerate}
 \end{rezept}
@@ -39,6 +39,16 @@ $k_1$ hält den OTA im linearen Bereich. Zwei Stufen \siehe{sec:filter}.
 $g_m=\frac{50\,\mathrm{\mu A}}{2\,\cdot\,25\,\mathrm{mV}}=1\ein{\frac{mA}{V}}$,\enspace $f_{3dB}=\frac{0.01\,\cdot\,1\,\mathrm{mA/V}}{2\pi\,\cdot\,1\,\mathrm{nF}}=1.6$\,kHz\\
 $V_{in}=1$\,V gibt am OTA höchstens 10\,mV: noch linear.
 \end{beispiel}
+\thema{gm-C-Filter 2.\ Ordnung (Biquad)}\phantomsection\label{sec:filter} Zwei Integratoren in einer Schleife: $k_3$ (über einen) bestimmt $Q$, $k_4$ (über beide) $f_0$.
+\grafik*{k7_biquad}
+\begin{formel}
+\stern$\displaystyle H_{TP}=\frac{k_1}{k_4}\cdot\frac{\omega_0^2}{s^2+\frac{\omega_0}{Q}s+\omega_0^2}$\hfill $\displaystyle H_{BP}=\frac{k_1}{k_3}\cdot\frac{\frac{\omega_0}{Q}s}{s^2+\frac{\omega_0}{Q}s+\omega_0^2}$\\[2pt]
+\stern$\displaystyle\omega_0=\sqrt{k_2k_4\,\frac{g_{m1}g_{m2}}{C_1C_2}}$\hfill $\displaystyle\frac{\omega_0}{Q}=k_3\,\frac{g_{m1}}{C_1}$
+\end{formel}
+Beide $g_m$ gemeinsam verstellen: $f_0\sim I_B$, $Q$ bleibt. Führt $k_3$ von $V_{TP}$ auf den 2.\ OTA, gilt $\frac{\omega_0}{Q}=k_3\frac{g_{m2}}{C_2}$, mit gleichen $k$ und $g_m$ also $f_0=\frac{k\,g_m}{2\pi\sqrt{C_1C_2}}$ und $Q=\sqrt{C_2/C_1}$.
+
+\stern\textbf{RC und SC} rechnen gleich, mit $\frac{1}{RC}$ statt $k\frac{g_m}{C}$. Ein geschaltetes $C$ wirkt wie $R=\frac{1}{f_{clk}\,C}$ (gegenphasig mit Minus \siehe{sec:ladung}, für $f\ll f_{clk}$). Im IC streut $R$ um 30\,\%, bei SC zählen nur Takt und $C$-Verhältnis. Über 50\,kHz braucht SC viel Energie: gm-C.
+
 \stern\textbf{Schmitt-Trigger:} OTA mit $R$ am Ausgang, Mitkopplung auf opp. Der Ausgang $\pm R\,I_{B1}$ (OTA übersteuert) ist zugleich die Schwelle für opn: Hysterese $2R\,I_{B1}$. Mit Integrator ($I_{B2}$, $C$) ein \textbf{VCO}: $2R\,I_{B1}=\frac{I_{B2}}{C}\cdot\frac T2$, also $f=\frac{I_{B2}}{4\,C\,R\,I_{B1}}$.
 
 \subsection{Stromgegenkopplung: CFA}\label{sec:cfa}
@@ -54,7 +64,7 @@ $V_{in}=1$\,V gibt am OTA höchstens 10\,mV: noch linear.
 \stern DiffAmp\enspace $\displaystyle V_{out}=\frac{R_2}{R_1}(V_2-V_1)+V_{Ref}$\\[2pt]
 FDA\enspace $\displaystyle V_{o\pm}=V_{OCM}\pm\frac12\frac{R_F}{R_G}(V_{i+}-V_{i-})$
 \end{formel}
-DiffAmp mit Widerstandstoleranz $\delta_R$: CMRR nur $20\log\frac{1+G}{4\,\delta_R}$ ($G=1$, 1\,\%: 34\,dB). FDA: $V_{OCM}$ meist halbe ADC-Referenz, beide Zweige gleich beschalten.
+DiffAmp mit Widerstandstoleranz $\delta_R$: CMRR nur $20\log\frac{1+G}{4\,\delta_R}$ ($G=1$: 34\,dB mit 1\,\%, 54\,dB mit 0.1\,\%). FDA: $V_{OCM}$ meist halbe ADC-Referenz, beide Zweige gleich beschalten.
 
 \stern\textbf{Massebezogen zu differentiell} (ADC-Treiber): FDA mit dem zweiten Eingang auf dem Bezugspotential, jeder Ausgang macht den halben Hub. Oder zwei Opamps: ein Buffer für $V_{in}$ und ein Inverter um $V_{Ref}$ für das Gegensignal \siehe{sec:regelkreis}. In der Mitte zweier gleicher $R$ liegt $\frac{V_a+V_b}{2}$.
 \begin{beispiel}{FDA als ADC-Treiber, $V_{OCM}=1.25$\,V}
@@ -68,6 +78,8 @@ $R_F=R_G$, $V_{i+}=1$\,V, $V_{i-}=0$:\enspace $V_{o+}=1.75$\,V, $V_{o-}=0.75$\,V
 \stern\textbf{Herleitung:} Über $R_G$ liegt genau die Eingangsdifferenz, $I=\frac{V_{IN2}-V_{IN1}}{R_G}$, $V_{o1}=V_{IN1}-IR_5$, $V_{o2}=V_{IN2}+IR_5$. Endstufe: $V_{opp}=\frac{R_2V_{o2}+R_1V_{Ref}}{R_1+R_2}$, $V_{out}=\big(1+\frac{R_2}{R_1}\big)V_{opp}-\frac{R_2}{R_1}V_{o1}$.
 
 Die erste Stufe verstärkt den Gleichtakt $V_{CM}$ nur mit 1, darum steigt die CMRR mit der Verstärkung. Immer prüfen, ob \emph{alle} Knoten in der Speisung bleiben. \stern\textbf{Transistoren am Eingang} (AD8221): $G=1+\frac{2R}{R_G}$, beide Ausgänge der 1.\ Stufe liegen zusätzlich um $V_{BE}+I\,R$ tiefer ($I$ pro Transistor).
+\grafik{k7_inamp2}
+\textbf{Zwei Opamps:} $V_{out}=\big(1+\frac{R_1}{R_2}\big)(V_{IN2}-V_{IN1})+V_{Ref}$. Ein $R_G$ zwischen den opn erhöht $G$ um $\frac{2R_1}{R_G}$. Nachteil: $V_{IN1}$ läuft durch beide Opamps und kommt später an als $V_{IN2}$.
 
 \subsection{Offset in SC-Schaltungen (CDS)}\label{sec:cds}
 \stern Vorgehen wie in \ref{sec:ladung}, aber mit $V_{opn}=V_A+\Vos$ in jeder Phase mit geschlossener Rückkopplung. Correlated Double Sampling speichert $\Vos$ in der ersten Phase auf dem Kondensator und zieht ihn in der zweiten ab. 1/f-Rauschen verschwindet mit.
@@ -95,6 +107,8 @@ Gleichsetzen: $\Vos$ fällt weg, es bleibt $V_{out}=\frac{C_1}{C_2}V_{in}$.
 \begin{achtung}
 \stern Im Reset liegt am Ausgang $V_A+\Vos$, der Wert ist dann ungültig. PH0 und PH1 sind nicht immer gleich vergeben: zuerst die Phase mit kurzgeschlossenem Opamp suchen.
 \end{achtung}
+\textbf{Verstärkungsfehler} $\approx\frac{1+G}{\Aol}$. Ein $C_3$, das den letzten Ausgangswert hält, macht daraus $\frac{1+G}{\Aol^2}$. \textbf{Autozero-Komparator:} wie Sample-Hold mit CDS, beim Vergleichen ohne Rückkopplung. Der Opamp muss als Buffer stabil sein (kein Komparator-IC).
+
 \stern\textbf{Halbschaltung:} Bauteile zwischen den beiden Hälften einer symmetrischen Schaltung in der Mitte teilen und dort auf Masse legen: $\frac R2$ und $2C$.
 \begin{rezept}{\stern Einschwingzeit jeder Phase}
 \begin{enumerate}
@@ -106,24 +120,8 @@ Gleichsetzen: $\Vos$ fällt weg, es bleibt $V_{out}=\frac{C_1}{C_2}V_{in}$.
 \end{rezept}
 
 \subsection{Autozero und Chopper}\label{sec:chopper}
+\thema{Autozero-Verstärker} $A_B$ verstärkt dauernd, $A_A$ korrigiert zuerst den eigenen Offset, dann den von $A_B$. Der Ausgang ist immer gültig (bei CDS nicht). Der Zusatzeingang $V_N$ verschiebt den Offset: \mbox{$V_{out}=A\,V_d+B\,(V_N-V_{mid})$}.
+\grafik{k7_az}
+\thema{Chopper} Mal $c(t)=\pm1$ vor und nach dem Verstärker: Wegen $c^2=1$ kommt das Signal ins Basisband zurück. $\Vos$ und 1/f-Rauschen liegen bei $f_{CH}$, $3f_{CH}$, \dots, der Tiefpass entfernt sie.
 \grafik{k7_chopper}
-Mal $c(t)=\pm1$ vor und nach dem Verstärker: Wegen $c^2=1$ kommt das Signal ins Basisband zurück. $\Vos$ und 1/f-Rauschen liegen dann bei $f_{CH}$, $3f_{CH}$, \dots\ und fallen im Tiefpass weg. \textbf{Autozero:} mehr Breitbandrauschen (Aliasing), dafür grosse Bandbreite. \textbf{Chopper:} Breitbandrauschen unverändert, aber Ripple bei $f_{CH}$ und kleinere Bandbreite (Tiefpass).
-
-\subsection{Filter 2.\ Ordnung: RC, SC und gm-C}\label{sec:filter}
-\grafik*{k7_biquad}
-\begin{formel}
-\stern RC:\enspace $\displaystyle\omega_i=\frac{1}{RC_i}$\hfill SC:\enspace $\displaystyle\omega_i=\frac{f_{clk}\,C}{C_i}$\hfill gm-C:\enspace $\displaystyle\omega_i=\frac{k\,g_m}{C_i}$\\[2pt]
-\stern$\displaystyle H_{TP}=\frac{A\,\omega_0^2}{s^2+\omega_qs+\omega_0^2}$\hfill $\displaystyle H_{BP}=\frac{A\,\omega_1s}{s^2+\omega_qs+\omega_0^2}$\\[2pt]
-\stern$\omega_0=\sqrt{\omega_1\omega_2}$\hfill $\displaystyle Q=\frac{\omega_0}{\omega_q}$\hfill Bandpass in der Mitte\enspace $\displaystyle A\,\frac{\omega_1}{\omega_q}$
-\end{formel}
-Ein geschaltetes $C$ wirkt für $f\ll f_{clk}$ wie $R=\frac TC$ ($T=\frac{1}{f_{clk}}$): gleichphasig wie ein Widerstand, gegenphasig mit umgekehrtem Vorzeichen \siehe{sec:ladung}. $\omega_0$ hängt dann nur von $C$-Verhältnissen und Takt ab: im IC genau (RC streut 30\,\%) und mit $f_{clk}$ verstellbar.
-\begin{rezept}{\stern Filter berechnen und dimensionieren}
-\begin{enumerate}
-\item Jeder Pfad auf einen opn ist ein Leitwert $Y$: $\frac1R$, geschaltet $\pm\frac CT$, festes $C$: $sC$.
-\item Pro Opamp $V_o=-\frac{\sum Y_iV_i}{Y_f}$. $Y_f$: alles vom eigenen Ausgang ($sC_i$ und Dämpfung).
-\item $H=\frac{\sum\text{Vorwärtspfade}}{1+\sum\text{Schleifen}}$, auf den Nenner oben bringen, Koeffizienten vergleichen.
-\item RC:\enspace $R=\frac{1}{\omega_0C_i}$, Dämpfung $R_q=Q\,R$, Eingang $\frac RA$.
-\item SC: $C_i$ wählen, beide Pfade der Schleife $C=\omega_0T\,C_i$, Dämpfung $C_q=\frac CQ$ (als festes $C$ auf den anderen opn: $\frac{C_i}{Q}$), Eingang $A\,C$. Bandpass mit Verstärkung $A_m$ in der Mitte: Eingang $\frac{A_m}{Q}C$.
-\end{enumerate}
-\end{rezept}
-\grafik{k7_ordnung2}
+\textbf{Vergleich:} Autozero hat grosse Bandbreite und wenig Ripple, aber mehr Breitbandrauschen (Aliasing) und Leistung. Beim Chopper bleibt das Breitbandrauschen gleich, dafür Ripple bei $f_{CH}$ und kleine Bandbreite (Tiefpass).

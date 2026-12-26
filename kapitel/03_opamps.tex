@@ -83,7 +83,7 @@ $f_{p2}/(\Tfb\GBP)$ & 0.3 & 0.7 & 1 & 1.5 & 1.9 & $\infty$\\
 \end{tabularx}}
 Tabelle für zwei Pole: $\omega_0=\sqrt{\omega_{p1}\omega_{p2}(1+\Tfb A_0)}$, $Q=\frac{\omega_0}{\omega_{p1}+\omega_{p2}}$. Unkompensierte Opamps sind schneller, aber erst ab einer Mindestverstärkung stabil. Bei reellem $\Tfb$ ist der Buffer ($\Tfb=1$) der schlechteste Fall.
 \grafik{k3_last}
-\textbf{Kapazitive Last:} $R_{out}$ und $C_L$ geben einen weiteren Pol in $\Aol$ bei $1/(2\pi R_{out}C_L)$. $R_c$ (30--100\,$\Omega$) trennt die Last ab, bei hohen Frequenzen koppelt $C_c$ direkt vom Opamp-Ausgang zurück. \textbf{Allgemein stabiler:} kleinere $R_1$, $R_f$, grösseres $G$, $R$--$C$ von opn nach Masse.
+\textbf{Kapazitive Last:} $R_{out}$ und $C_L$ geben einen weiteren Pol in $\Aol$ bei $1/(2\pi R_{out}C_L)$. $R_c$ (30--100\,$\Omega$) trennt die Last ab, bei hohen Frequenzen koppelt $C_c$ direkt vom Opamp-Ausgang zurück. Manche Opamps brauchen $R_c$ ab 10\,pF. Weitere Mittel \siehe{sec:komp}.
 \begin{beispiel}{$\GBP=10$\,MHz, 2.\ Pol bei 5\,MHz, $G=+4$}
 $f_x\approx\frac{\GBP}{4}=2.5$\,MHz,\enspace $PM\approx90\grad-\arctan\frac{2.5}{5}=63\grad$: stabil
 \end{beispiel}
@@ -121,6 +121,19 @@ $\GBP=10$\,MHz, 2.\ Pol bei 1.5\,MHz, $\frac1\Tfb=4$, $R_f=47$\,k$\Omega$:\\
 $f_x=1.67$\,MHz mit $PM=42\grad$, also $\Delta\varphi=28\grad$ und\\
 $C_f=\frac{0.53}{2\pi\cdot47\,\mathrm{k\Omega}\cdot1.67\,\mathrm{MHz}}=1.1$\,pF. Nachgerechnet: $PM=61\grad$.
 \end{beispiel}
+\thema{Alle Massnahmen gegen Schwingen}\par\nobreak
+{\small\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Massnahme & Wirkung & Nachteil\\ \midrule
+$C_f\pa R_f$ & hebt die Phase bei $f_x$ & Bandbreite\\
+$R_1$, $R_f$ kleiner & Pol mit $C_1$ höher & Strom, belastet Quelle\\
+$G$ grösser & $f_x$ sinkt & Bandbreite, Genauigkeit\\
+$R$--$C$ opn--Masse & $f_x$ sinkt, DC bleibt & Bandbreite, Rauschen\\
+$R_c$, $C_c$ \siehe{sec:stabil} & trennt $C_L$ ab & $R_{out}$ bei hohen $f$\\
+Opamp kompensiert & 2.\ Pol erst über $\GBP$ & kleineres $\GBP$\\
+\bottomrule
+\end{tabularx}}
 \subsection{Integrator und Differenzierer}\label{sec:intdiff}
 \grafik*{k3_intdiff}
 \textbf{Integrator:} integriert erst ab $f_i/A_0$, darunter Verstärkung $A_0$. Ohne DC-Rückführung oder Reset läuft er mit $\Vos$ an den Anschlag. \stern\textbf{Differenzierer:} nur bis $f_x=\sqrt{\GBP\cdot f_{RC}}$. Ohne $C_f$ bleiben nur wenige Grad Phasenreserve (Überhöhung), mit $C_f=\frac{1}{2\pi R_ff_x}$ mindestens $45\grad$. $R_1$ vor $C_1$ hilft auch, mit beiden:

@@ -16,9 +16,9 @@ The exam allows a summary of at most 10 pages, so the sheet is exactly that long
 | 4 | Sound and piezo | Sound pressure, reflection, Doppler effect, piezo equivalent circuit, quality factor |
 | 5 | Ultrasonic sensing | From datasheet to received voltage, time of flight, flow measurement, front-end electronics |
 | 6 | Force, pressure, vibrating wire | Strain gauges, bridge circuits, signal chain with ADC, piezo force sensor, resonant sensors |
-| 7 | Special amplifiers | OTA, gm-C filters, CFA, differential and instrumentation amplifiers, correlated double sampling, autozero, chopper, second-order filters |
+| 7 | Special amplifiers | OTA, first- and second-order gm-C filters, CFA, differential and instrumentation amplifiers, correlated double sampling, autozero, chopper |
 | 8 | Temperature | NTC, platinum sensors, diode and PTAT, bandgap reference, thermocouples |
-| 9 | Calculating | Decibels, Bode plots, step responses, signals and ADC, sigma-delta converters, constants, typical values |
+| 9 | Calculating | Decibels, Bode plots, step responses, signals and ADC, constants, typical values |
 
 The first column has a guide (*Wegweiser*) that maps typical exam questions to the matching section, and a checklist for the final answer. A small orange star in the margin marks material that has come up in practice problems.
 
